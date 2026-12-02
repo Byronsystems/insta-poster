@@ -1,0 +1,104 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#f4f8ff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .blob{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55}
+  .b1{width:700px;height:700px;left:-200px;top:-150px;background:#bcd6ff;animation:float1 6s ease-in-out infinite alternate}
+  .b2{width:800px;height:800px;right:-300px;bottom:200px;background:#cde9ff;animation:float1 7s ease-in-out infinite alternate-reverse}
+  @keyframes float1{to{transform:translate(80px,60px) scale(1.1)}}
+  .scene{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}6%,94%{opacity:1}100%{opacity:0}}
+  @keyframes showlast{0%{opacity:0}12%,100%{opacity:1}}
+  .up{animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+  .center{position:absolute;left:90px;right:150px;top:260px;bottom:440px;display:flex;flex-direction:column;justify-content:center}
+  .big{font-size:96px;font-weight:800;line-height:1.06;letter-spacing:-2px}
+  .big span{color:#2563c9}
+  .smalllogo{position:absolute;left:90px;top:110px;height:84px;mix-blend-mode:multiply;opacity:0;animation:fadein .4s 3.8s both}
+  @keyframes fadein{to{opacity:1}}
+
+  .s1{animation:show 4s 0s both}
+  .s2{animation:show 3.8s 3.8s both}
+  .s3{animation:show 4.4s 7.4s both}
+  .s4{animation:show 3.6s 11.6s both}
+  .s5{animation:showlast 4.6s 15s both}
+
+  /* intro */
+  .intro{position:absolute;left:0;right:0;top:0;bottom:440px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .meet{font-size:54px;font-weight:700;color:#5b6b85;letter-spacing:6px;text-transform:uppercase;animation:up .5s .2s both}
+  .biglogo{width:760px;mix-blend-mode:multiply;margin:30px 0;animation:reveal 1s .5s cubic-bezier(.2,1.2,.4,1) both}
+  @keyframes reveal{from{opacity:0;transform:scale(.6);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+  .line{height:8px;width:0;border-radius:4px;background:#2563c9;animation:grow .8s 1.4s ease-out both}
+  @keyframes grow{to{width:420px}}
+  .tagline{font-size:52px;font-weight:700;margin-top:40px;line-height:1.25;animation:up .5s 1.9s both}
+  .tagline span{color:#2563c9}
+
+  /* what we do */
+  .ttl{font-size:76px;font-weight:800;line-height:1.08;margin-bottom:50px}
+  .ttl span{color:#2563c9}
+  .pill{display:flex;align-items:center;gap:26px;background:#fff;border-radius:34px;padding:30px 34px;margin-bottom:24px;box-shadow:0 14px 34px rgba(15,27,51,.08);animation:slide .45s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes slide{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+  .pill i{flex:none;width:96px;height:96px;border-radius:28px;background:#2563c9;font-style:normal;font-size:52px;display:flex;align-items:center;justify-content:center}
+  .pill b{font-size:48px}
+
+  /* examples */
+  .ex{display:grid;grid-template-columns:1fr;gap:22px}
+  .card{background:#0f1b33;color:#fff;border-radius:34px;padding:30px 34px;animation:pop .45s cubic-bezier(.2,1.3,.4,1) both}
+  .card small{display:block;font-size:28px;font-weight:800;letter-spacing:3px;color:#7cb4ff;text-transform:uppercase}
+  .card b{display:block;font-size:44px;margin-top:8px;line-height:1.2}
+
+  .chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:10px}
+  .chip{font-size:44px;font-weight:800;background:#fff;border:4px solid #2563c9;color:#2563c9;border-radius:999px;padding:18px 34px;animation:pop .4s cubic-bezier(.2,1.5,.4,1) both}
+
+  .cta{font-size:54px;font-weight:600;color:#3d4f78;line-height:1.3;margin:30px 0 56px}
+  .btn{align-self:flex-start;font-size:52px;font-weight:700;color:#fff;background:#2563c9;padding:34px 56px;border-radius:999px;
+       animation:up .6s 16.6s both,pulse 1.2s 17.3s ease-in-out 1 both}
+  @keyframes pulse{50%{transform:scale(1.06)}}
+  .handle{font-size:34px;color:#8a97b5;margin-top:50px}
+  .endlogo{height:130px;mix-blend-mode:multiply;align-self:flex-start;margin-bottom:40px}
+</style></head><body>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <img class="smalllogo" src="assets/logo.png" alt="Byron AI">
+
+  <section class="scene s1"><div class="intro">
+    <div class="meet">Meet</div>
+    <img class="biglogo" src="assets/logo.png" alt="Byron AI">
+    <div class="line"></div>
+    <div class="tagline">AI automations that<br><span>run your admin for you.</span></div>
+  </div></section>
+
+  <section class="scene s2"><div class="center">
+    <div class="ttl up" style="animation-delay:3.9s">We build AI that<br><span>works for you.</span></div>
+    <div class="pill" style="animation-delay:4.4s"><i>💬</i><b>Answers your customers</b></div>
+    <div class="pill" style="animation-delay:4.8s"><i>📅</i><b>Books your jobs</b></div>
+    <div class="pill" style="animation-delay:5.2s"><i>🧾</i><b>Handles your admin</b></div>
+  </div></section>
+
+  <section class="scene s3"><div class="center">
+    <div class="ttl up" style="animation-delay:7.5s">Like <span>this.</span></div>
+    <div class="ex">
+      <div class="card" style="animation-delay:7.9s"><small>Valeters</small><b>Quotes by car size and books into your calendar</b></div>
+      <div class="card" style="animation-delay:8.5s"><small>Trades</small><b>Texts back missed calls and follows up quotes</b></div>
+      <div class="card" style="animation-delay:9.1s"><small>Any business</small><b>Review requests, reminders and reports</b></div>
+    </div>
+  </div></section>
+
+  <section class="scene s4"><div class="center">
+    <div class="ttl up" style="animation-delay:11.7s">Built around<br><span>your business.</span></div>
+    <div class="chips">
+      <div class="chip" style="animation-delay:12.2s">Your prices</div>
+      <div class="chip" style="animation-delay:12.5s">Your calendar</div>
+      <div class="chip" style="animation-delay:12.8s">Your tone</div>
+      <div class="chip" style="animation-delay:13.1s">Your tools</div>
+    </div>
+  </div></section>
+
+  <section class="scene s5"><div class="center">
+    <img class="endlogo up" style="animation-delay:15.1s" src="assets/logo.png" alt="Byron AI">
+    <div class="big up" style="animation-delay:15.4s;font-size:88px">Less admin.<br><span>More business.</span></div>
+    <div class="cta up" style="animation-delay:15.9s">Tell us what you'd love to automate.</div>
+    <div class="btn">DM us “AUTO”</div>
+    <div class="handle up" style="animation-delay:18s">@byronsystems</div>
+  </div></section>
+</body></html>

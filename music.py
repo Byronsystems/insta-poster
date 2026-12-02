@@ -3,6 +3,7 @@
 Usage:
   python music.py out.wav 19.5 [impact_seconds] [drums_in_seconds] [minor|major]
   python music.py out.wav 21 piano       -> gentle solo piano, no drums
+  python music.py out.wav 21 groove      -> upbeat bouncy groove (bass, claps, e-piano, hook)
 
 A minor-key (moody) or major-key (upbeat) bed at 120 BPM: soft pads, sub bass, kick and hats,
 with a riser into an impact hit so a big moment in the video can land on it.
@@ -159,6 +160,81 @@ def piano(seconds):
     return stereo
 
 
+def clap(rng, n=int(0.18 * SR)):
+    t = np.arange(n) / SR
+    noise = np.diff(rng.standard_normal(n + 1))
+    bursts = sum(np.exp(-np.maximum(t - d, 0) * 60) * (t >= d) for d in (0, 0.01, 0.02))
+    return noise * bursts * 0.22
+
+
+def pluck(freq, length, bright=5):
+    t = np.arange(int(length * SR)) / SR
+    return sum(np.sin(2 * np.pi * freq * h * t) * np.exp(-t * (6 + h * bright)) / h for h in range(1, 6))
+
+
+def groove(seconds):
+    """Upbeat, bouncy groove at 100 BPM: e-piano chords, walking bass, claps, swung hats, plucky hook."""
+    rng = np.random.default_rng(11)
+    n = int(seconds * SR)
+    left, right = np.zeros(n), np.zeros(n)
+    beat = 60 / 100
+    bar = 4 * beat
+    # Fmaj7, Em7, Dm7, Cmaj7 (bass root + chord tones)
+    prog = [(87.31, [220.00, 261.63, 329.63, 349.23]), (82.41, [196.00, 246.94, 293.66, 329.63]),
+            (73.42, [174.61, 220.00, 261.63, 293.66]), (65.41, [164.81, 196.00, 246.94, 261.63])]
+    hook = [0, 2, 4, 2, 5, 4, 2, 1]  # chord-tone indexes for the lead
+    for b in range(int(seconds / bar) + 1):
+        root, tones = prog[b % 4]
+        t0 = b * bar
+        # e-piano stabs on the off-beats
+        for step in (0.5, 1.5, 2.5, 3.5):
+            stab = sum(pluck(f, 0.5, 3) for f in tones) * 0.05
+            place(left, stab * 1.1, t0 + step * beat)
+            place(right, stab * 0.9, t0 + step * beat + 0.008)
+        # bouncy bass: root, octave, fifth pattern on eighths
+        for i, mult in enumerate([1, 1, 2, 1, 1.5, 1, 2, 1.5]):
+            note = pluck(root * mult, 0.28, 2) * 0.32
+            place(left, note, t0 + i * beat / 2)
+            place(right, note, t0 + i * beat / 2)
+        # plucky hook from bar 2 onwards
+        if b >= 1:
+            scale = sorted(tones + [tones[0] * 2, tones[1] * 2])
+            for i, idx in enumerate(hook):
+                if (b + i) % 3 != 2:
+                    f = scale[idx % len(scale)] * 2
+                    note = pluck(f, 0.35, 8) * 0.07
+                    place(left, note * 0.8, t0 + i * beat / 2)
+                    place(right, note * 1.2, t0 + i * beat / 2 + 0.012)
+    # drums from bar 2
+    t = bar
+    i = 0
+    while t < seconds - 1.0:
+        if i % 4 in (0, 2):
+            k = kick() * 0.5
+            place(left, k, t)
+            place(right, k, t)
+        if i % 4 in (1, 3):
+            c = clap(rng)
+            place(left, c, t)
+            place(right, c, t)
+        for off, g in ((0, 0.7), (beat * 0.58, 1.0)):  # swung hats
+            h = hat(rng) * g
+            place(left, h * 0.8, t + off)
+            place(right, h * 1.1, t + off)
+        t += beat
+        i += 1
+    for side in (left, right):
+        wet = np.zeros(n)
+        for delay, gain in ((0.027, .25), (0.047, .2), (0.083, .15), (0.131, .1)):
+            d = int(delay * SR)
+            wet[d:] += side[:-d] * gain
+        side += wet
+    stereo = np.stack([left, right], axis=1)
+    stereo *= env(n, 0.3, 1.5)[:, None]
+    stereo /= np.abs(stereo).max() / 0.89
+    return stereo
+
+
 def save(path, stereo):
     with wave.open(path, "wb") as w:
         w.setnchannels(2)
@@ -171,6 +247,10 @@ if __name__ == "__main__":
     out, seconds, *rest = sys.argv[1:]
     if rest == ["piano"]:
         save(out, piano(float(seconds)))
+        print(out)
+        sys.exit()
+    if rest == ["groove"]:
+        save(out, groove(float(seconds)))
         print(out)
         sys.exit()
     impact = float(rest[0]) if rest else None
