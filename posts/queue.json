@@ -10,7 +10,10 @@
   {
     "file": "posts/2026-12-02-real-demo-short.mp4",
     "caption": "Valeters, this is a real demo of our booking bot. It quotes by car size, books into Google Calendar and handles cancellations.\n\nWould this save you time? Comment \"BOT\" or DM us \"AUTO\".\n\n#CarValeting #MobileValeting #CarDetailing #ValetingBusiness #ByronAI",
-    "posted": null
+    "posted": {
+      "date": "2026-12-02",
+      "link": "https://www.instagram.com/reel/DgceeeLvwAH/"
+    }
   },
   {
     "file": "posts/2026-11-26-valeters-reel.mp4",
