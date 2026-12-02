@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0a1124;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  .win{position:absolute;left:0;top:640px;width:1080px;height:500px;background:#000}
+  .frame{position:absolute;left:-6px;top:634px;width:1092px;height:512px;border:6px solid #2ca7e7;box-sizing:border-box;border-radius:6px;box-shadow:0 0 60px rgba(44,167,231,.45)}
+  .top{position:absolute;left:70px;right:70px;top:170px;height:430px;display:flex;flex-direction:column;justify-content:flex-end}
+  .hook{font-size:92px;font-weight:900;line-height:1.04;letter-spacing:-2px;animation:hook 2.3s 0s both}
+  .hook span{color:#2ca7e7}
+  @keyframes hook{0%{opacity:0;transform:scale(1.15)}10%,90%{opacity:1;transform:none}100%{opacity:0}}
+  .real{position:absolute;left:70px;right:70px;top:420px;font-size:64px;font-weight:900;line-height:1.05;opacity:0;animation:fade2 .3s 2.3s both,out .3s 7s forwards}
+  .real small{display:block;font-size:34px;font-weight:700;color:#ffd166;letter-spacing:3px;margin-bottom:14px}
+  @keyframes fade2{to{opacity:1}} @keyframes out{from{opacity:1}to{opacity:0}}
+  .cap{position:absolute;left:70px;right:70px;top:1190px;opacity:0}
+  .cap b{display:inline-block;font-size:34px;font-weight:900;color:#0a1124;background:#2ca7e7;border-radius:999px;padding:8px 22px;margin-bottom:18px}
+  .cap p{margin:0;font-size:60px;font-weight:800;line-height:1.12}
+  .cap p span{color:#2ca7e7}
+  .c1{animation:cap 2.8s .3s both}.c2{animation:cap 1.7s 3s both}.c3{animation:cap 2.5s 4.7s both}
+  @keyframes cap{0%{opacity:0;transform:translateY(30px)}12%,90%{opacity:1;transform:none}100%{opacity:0}}
+  .end{position:absolute;inset:0;background:#0a1124;opacity:0;animation:fade2 .4s 7.2s both;display:flex;flex-direction:column;justify-content:center;padding:0 90px 440px;box-sizing:border-box}
+  .end .logo{height:110px;align-self:flex-start;background:#f8fbff;border-radius:22px;padding:14px 22px;margin-bottom:50px}
+  .end .t{font-size:88px;font-weight:900;line-height:1.05;letter-spacing:-2px}
+  .end .t span{color:#2ca7e7}
+  .end .btn{align-self:flex-start;margin-top:56px;font-size:56px;font-weight:800;background:#2ca7e7;border-radius:999px;padding:30px 56px}
+  .end small{display:block;margin-top:40px;font-size:34px;color:#8da0cc}
+  .end>*{animation:up .45s both}
+  @keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+</style></head><body>
+  <div class="win"></div>
+  <div class="frame"></div>
+  <div class="top"><div class="hook">Valeters: this bot<br><span>answers your<br>enquiries for you</span> 👇</div></div>
+  <div class="real"><small>REAL DEMO · NOT A MOCK-UP</small>Watch it work.</div>
+
+  <div class="cap c1"><b>1</b><p>Customer asks the price.<br><span>Bot quotes by car size.</span></p></div>
+  <div class="cap c2"><b>2</b><p>Booking lands in<br><span>Google Calendar.</span></p></div>
+  <div class="cap c3"><b>3</b><p>Customer cancels.<br><span>Bot sorts it.</span></p></div>
+
+  <div class="end">
+    <img class="logo" style="animation-delay:7.3s" src="assets/logo.png" alt="Byron AI">
+    <div class="t" style="animation-delay:7.5s">Want this for your<br><span>valeting business?</span></div>
+    <div class="btn" style="animation-delay:7.9s">DM us “AUTO”</div>
+    <small style="animation-delay:8.3s">@byronsystems</small>
+  </div>
+</body></html>
