@@ -1,0 +1,6 @@
+html,body{margin:0;width:1080px;height:1350px;overflow:hidden}
+body{position:relative;background:#f1f5f9;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+.kicker{font-size:30px;font-weight:700;letter-spacing:4px;color:#2563c9;text-transform:uppercase}
+.logo{height:70px}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}

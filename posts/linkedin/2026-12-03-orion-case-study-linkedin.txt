@@ -1,0 +1,18 @@
+1,174 products listed in one day.
+
+Orion Air Sales had a familiar problem: a supplier stock file full of products, and no quick way to get them onto their website. Listing them by hand means writing every description, fixing every photo and filling in every field, one product at a time.
+
+So we automated it:
+
+1. Start with the supplier's stock file
+2. Claude writes every listing, with descriptions and keywords written for SEO and tailored to the shop
+3. Every photo is resized, trimmed and centred on clean white
+4. Everything lands in one product sheet, one row per product
+5. A Make automation picks up each new row and uploads it
+6. The product goes live on the website with its full description, specs and photos
+
+The result: 1,174 products written, priced, photographed and filed in one day, set up around Orion's shop, categories and style.
+
+If you run an online shop and have a supplier file sitting there with products you haven't listed yet, message me and I'll show you how this would work for you.
+
+#Ecommerce #Automation #AI #ProductListings #SmallBusiness
