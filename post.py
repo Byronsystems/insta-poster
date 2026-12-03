@@ -72,8 +72,11 @@ def render(html_path):
 
 
 def screenshot(url, png, width, height):
+    # WEBGL=1 renders 3D (three.js) pages: software WebGL plus local ES-module loading.
+    gpu = (["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--allow-file-access-from-files"]
+           if os.environ.get("WEBGL") else ["--disable-gpu"])
     subprocess.run(
-        [CHROME, "--headless=new", "--no-sandbox", "--disable-gpu", "--hide-scrollbars",
+        [CHROME, "--headless=new", "--no-sandbox", *gpu, "--hide-scrollbars",
          f"--window-size={width},{height + 200}", f"--screenshot={png}", url],
         check=True, capture_output=True,
     )
