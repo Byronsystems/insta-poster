@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#14161f;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#262b3d,#14161f 70%)}
+  .a{position:absolute;opacity:0}
+  @keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0;transform:translateY(-30px) scale(.9)}}
+  @keyframes hide{to{opacity:0}}
+  @keyframes slide{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+
+  .title{left:60px;right:60px;top:110px;text-align:center;animation:pop .45s .1s both}
+  .title small{display:inline-block;background:#ffd23f;color:#111;font-size:30px;font-weight:900;letter-spacing:4px;padding:8px 18px;border-radius:8px}
+  .title b{display:block;margin-top:16px;font-size:72px;font-weight:900;line-height:1;letter-spacing:-1px}
+
+  .board{left:50px;right:50px;top:330px;z-index:2}
+  .row{position:relative;display:flex;height:136px;margin-bottom:8px;background:#20232f;border-radius:14px;overflow:hidden;opacity:0;animation:slide .3s both}
+  .row .t{flex:none;width:150px;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:900;color:#1a1a1a}
+  .row .cells{flex:1;display:flex;gap:12px;align-items:center;padding:0 14px}
+  .S .t{background:#ff6b6b}.A .t{background:#ffa94d}.B .t{background:#ffd43b}.C .t{background:#e9f56a}.D .t{background:#8ce99a}.F .t{background:#74c0fc}
+
+  .tile{width:320px;height:114px;border-radius:12px;background:#fff;color:#14161f;display:flex;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box;opacity:0;animation:pop .4s both}
+  .tile svg,.tile img{flex:none;width:86px;height:86px;object-fit:contain}
+  .tile span{font-size:30px;font-weight:900;line-height:1.05}
+  .tile.gold{width:auto;padding-right:24px;background:linear-gradient(135deg,#fff6d6,#ffe08a);box-shadow:0 0 0 4px #ffd23f,0 0 50px #ff9f1c;animation:pop .5s both,shine 1s ease-in-out infinite alternate}
+  .tile.gold span{font-size:30px}
+  @keyframes shine{to{box-shadow:0 0 0 4px #ffd23f,0 0 90px #ff9f1c}}
+
+  .slot{z-index:3;left:90px;right:90px;top:1230px;height:340px;border-radius:36px;background:#fff;color:#14161f;display:flex;align-items:center;gap:30px;padding:0 44px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .slot svg,.slot img{flex:none;width:230px;height:230px;object-fit:contain}
+  .slot small{display:block;font-size:26px;font-weight:900;letter-spacing:4px;color:#8a90a6}
+  .slot b{display:block;font-size:64px;font-weight:900;line-height:1.02;margin-top:8px}
+  .verdict{display:inline-block;margin-top:18px;font-size:36px;font-weight:900;padding:8px 18px;border-radius:10px;opacity:0;animation:pop .35s both}
+  .verdict i{font-style:normal;font-weight:700}
+
+  .mystery{justify-content:center;background:#111;color:#ffd23f;border:6px dashed #ffd23f}
+  .mystery b{font-size:220px;line-height:1;margin:0}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+
+  .rays{left:50%;top:1400px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+        background:repeating-conic-gradient(rgba(255,210,63,.18) 0 10deg,transparent 10deg 20deg);animation:rays 1.2s both,spin 8s linear infinite}
+  @keyframes rays{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+  @keyframes spin{to{rotate:360deg}}
+  .prod{background:linear-gradient(135deg,#fff,#fff3d1)}
+  .note{z-index:3;left:90px;right:90px;top:1590px;text-align:center;font-size:28px;color:#9aa3bd}
+
+  .agree{z-index:3;left:60px;right:60px;top:1250px;text-align:center}
+  .agree b{display:inline-block;background:#ffd23f;color:#111;font-size:66px;font-weight:900;padding:22px 40px;border-radius:20px;line-height:1.05}
+  .agree p{font-size:40px;font-weight:700;color:#c9d0e4;margin:26px 0 0}
+
+  .confetti{z-index:4}.confetti i{position:absolute;width:18px;height:30px;border-radius:4px;opacity:0;animation:fall 2.4s cubic-bezier(.3,.6,.6,1) both}
+  @keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}3%{opacity:1}100%{opacity:0;transform:translate(var(--x),900px) rotate(720deg)}}
+
+  .cta{inset:0;background:#0f1b33;display:flex;flex-direction:column;justify-content:center;padding:0 90px 420px;box-sizing:border-box;z-index:9}
+  .cta .logo{height:70px;align-self:flex-start;background:#fff;border-radius:18px;padding:16px 24px;margin-bottom:46px}
+  .cta .q{font-size:46px;color:#ffd23f;font-weight:800;margin-bottom:20px}
+  .cta .t{font-size:92px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .cta .t span{color:#ff9f1c}
+  .cta p{font-size:42px;color:#c9d6f2;line-height:1.3;margin:30px 0 50px}
+  .cta .btn{align-self:flex-start;font-size:50px;font-weight:800;background:#2563c9;border-radius:999px;padding:28px 54px}
+  .cta small{display:block;margin-top:40px;font-size:30px;color:#8da0cc;font-family:"DejaVu Sans Mono",monospace}
+  .cta>*{opacity:0;animation:in .45s both}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="jumper" viewBox="0 0 100 100">
+      <g transform="translate(-6,8)"><path d="M30 22 L44 16 Q50 23 56 16 L70 22 L88 46 L77 53 L70 43 L70 84 L30 84 L30 43 L23 53 L12 46 Z" fill="#2f6fd6"/></g>
+      <g transform="translate(6,2)"><path d="M30 22 L44 16 Q50 23 56 16 L70 22 L88 46 L77 53 L70 43 L70 84 L30 84 L30 43 L23 53 L12 46 Z" fill="#2fbf71"/></g>
+      <path d="M30 22 L44 16 Q50 23 56 16 L70 22 L88 46 L77 53 L70 43 L70 84 L30 84 L30 43 L23 53 L12 46 Z" fill="#e5484d"/>
+      <path d="M30 72 L70 72 M30 62 L70 62" stroke="#fff" stroke-width="4" opacity=".6"/>
+    </symbol>
+    <symbol id="kettle" viewBox="0 0 100 100">
+      <path d="M44 22 Q40 12 46 6 M54 22 Q50 12 56 4" stroke="#b9c2d3" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path d="M62 34 Q86 30 76 68" stroke="#3b4256" stroke-width="7" fill="none"/>
+      <path d="M36 50 L14 36 L18 31 L38 42 Z" fill="#9aa5ba"/>
+      <path d="M28 88 L34 38 Q50 28 66 38 L72 88 Z" fill="#cfd6e3"/>
+      <rect x="42" y="28" width="16" height="7" rx="3" fill="#3b4256"/>
+      <rect x="24" y="86" width="52" height="8" rx="3" fill="#3b4256"/>
+      <circle cx="62" cy="78" r="4" fill="#e5484d"/>
+    </symbol>
+    <symbol id="tiny" viewBox="0 0 100 100">
+      <rect x="6" y="84" width="88" height="4" rx="2" fill="#c7cede"/>
+      <rect x="40" y="60" width="22" height="24" rx="4" fill="#3b4256"/>
+      <circle cx="51" cy="72" r="7" fill="#ff9f1c"/>
+      <path d="M45 72 h12 M51 66 v12" stroke="#3b4256" stroke-width="1.5"/>
+      <path d="M66 64 q4 4 0 8 M71 61 q6 7 0 14" stroke="#ff9f1c" stroke-width="2.5" fill="none"/>
+      <path d="M8 20 h84 M8 20 v8 M92 20 v8" stroke="#8a90a6" stroke-width="3" fill="none"/>
+      <text x="50" y="44" text-anchor="middle" font-size="13" font-weight="900" fill="#8a90a6" font-family="Inter,DejaVu Sans,sans-serif">HUGE UNIT</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="a title"><small>WORKSHOP TIER LIST</small><b>Ranking ways to stay<br>warm at work</b></div>
+
+<div class="a board" style="opacity:1">
+  <div class="row S" style="animation-delay:.6s"><div class="t">S</div><div class="cells">
+    <div class="tile gold" style="animation-delay:19.6s"><img src="fire/fire45.png" alt=""><span>A PROPER<br>RADIANT HEATER</span></div>
+  </div></div>
+  <div class="row A" style="animation-delay:.75s"><div class="t">A</div><div class="cells"></div></div>
+  <div class="row B" style="animation-delay:.9s"><div class="t">B</div><div class="cells"></div></div>
+  <div class="row C" style="animation-delay:1.05s"><div class="t">C</div><div class="cells">
+    <div class="tile" style="animation-delay:4.65s"><svg><use href="#jumper"/></svg><span>FOUR JUMPERS<br>AT ONCE</span></div>
+  </div></div>
+  <div class="row D" style="animation-delay:1.2s"><div class="t">D</div><div class="cells">
+    <div class="tile" style="animation-delay:13.4s"><svg><use href="#tiny"/></svg><span>TINY HEATER,<br>HUGE UNIT</span></div>
+  </div></div>
+  <div class="row F" style="animation-delay:1.35s"><div class="t">F</div><div class="cells">
+    <div class="tile" style="animation-delay:8.5s"><svg><use href="#kettle"/></svg><span>THE KETTLE<br>HUDDLE</span></div>
+  </div></div>
+</div>
+
+<!-- item 1 -->
+<div class="a slot" style="animation:in .35s 2.9s both,out .3s 7.15s forwards">
+  <svg><use href="#jumper"/></svg>
+  <div><small>NOW RANKING</small><b>Four jumpers<br>at once</b>
+  <div class="verdict" style="background:#e9f56a;animation-delay:4.65s">C TIER <i>· can't put your arms down</i></div></div>
+</div>
+<!-- item 2 -->
+<div class="a slot" style="animation:in .35s 7.4s both,out .3s 10.55s forwards">
+  <svg><use href="#kettle"/></svg>
+  <div><small>NOW RANKING</small><b>The kettle<br>huddle</b>
+  <div class="verdict" style="background:#74c0fc;animation-delay:8.5s">F TIER <i>· it clicks off</i></div></div>
+</div>
+<!-- item 3 -->
+<div class="a slot" style="animation:in .35s 10.8s both,out .3s 15.9s forwards">
+  <svg><use href="#tiny"/></svg>
+  <div><small>NOW RANKING</small><b>One tiny heater,<br>huge unit</b>
+  <div class="verdict" style="background:#8ce99a;animation-delay:13.4s">D TIER <i>· lovely, for one ankle</i></div></div>
+</div>
+<!-- S tier -->
+<div class="a slot mystery" style="animation:in .35s 16.2s both,shake .25s 16.6s 6,hide .15s 18.05s forwards"><b>?</b></div>
+<div class="a rays" style="animation-delay:18.1s;animation-name:rays,spin;animation-duration:1.2s,8s;animation-timing-function:ease,linear;animation-iteration-count:1,infinite;animation-fill-mode:both,none"></div>
+<div class="a slot prod" style="animation:pop .45s 18.1s both,out .3s 23.45s forwards">
+  <img src="fire/fire45.png" alt="">
+  <div><small>S TIER</small><b>A proper<br>radiant heater</b>
+  <div class="verdict" style="background:#ffd23f;font-size:30px;animation-delay:19.9s">Warms people and surfaces directly</div></div>
+</div>
+<div class="a note" style="animation:in .3s 19.9s both,hide .3s 23.45s forwards">Shown: Arcotherm FIRE 45. Fuel-fired heaters are for well-ventilated spaces.</div>
+<div class="a confetti" style="left:540px;top:400px;opacity:1">
+  <i style="background:#ffd23f;--x:-420px;animation-delay:19.6s"></i><i style="background:#ff6b6b;--x:-300px;animation-delay:19.65s"></i>
+  <i style="background:#74c0fc;--x:-160px;animation-delay:19.7s"></i><i style="background:#8ce99a;--x:-60px;animation-delay:19.62s"></i>
+  <i style="background:#ffa94d;--x:80px;animation-delay:19.68s"></i><i style="background:#ffd23f;--x:200px;animation-delay:19.6s"></i>
+  <i style="background:#ff6b6b;--x:320px;animation-delay:19.72s"></i><i style="background:#74c0fc;--x:440px;animation-delay:19.66s"></i>
+  <i style="background:#fff;--x:-240px;animation-delay:19.8s"></i><i style="background:#fff;--x:260px;animation-delay:19.82s"></i>
+</div>
+
+<div class="a agree" style="animation:in .4s 23.7s both"><b>Agree?</b><p>Drop your tier list in the comments.</p></div>
+
+<div class="a cta" style="animation:in .3s 26.9s both">
+  <img class="logo" src="logo.png" alt="Orion Air" style="animation-delay:27s">
+  <div class="q" style="animation-delay:27.1s">For an S tier workshop...</div>
+  <div class="t" style="animation-delay:27.25s">Get a <span>proper heater.</span></div>
+  <p style="animation-delay:27.45s">Radiant, cabinet and portable heaters at Orion Air Sales.</p>
+  <div class="btn" style="animation-delay:27.65s">orionairsales.co.uk</div>
+  <small style="animation-delay:27.85s">01234 841221</small>
+</div>
+</body></html>
