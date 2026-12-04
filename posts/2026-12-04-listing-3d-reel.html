@@ -1,0 +1,138 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js"}}</script>
+<style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#cfe4f7}
+  body{position:relative;font-family:"Inter","DejaVu Sans",sans-serif;color:#111}
+  #gl{position:absolute;inset:0}
+  #gl canvas{display:block;animation:blur .3s 17.1s both,unblur .3s 19.5s forwards}
+  @keyframes blur{to{filter:blur(14px) brightness(.7)}} @keyframes unblur{from{filter:blur(14px) brightness(.7)}to{filter:none}}
+  .ov{position:absolute;z-index:5;opacity:0}
+  @keyframes show{0%{opacity:0}5%,95%{opacity:1}100%{opacity:0}}
+  @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+  @keyframes optin{from{opacity:0;transform:translateX(-110%)}to{opacity:1;transform:none}}
+  @keyframes fadeio{0%{opacity:0}8%,92%{opacity:1}100%{opacity:0}}
+
+  .series{left:60px;top:150px;display:flex;opacity:1;animation:hideat .2s 21.9s forwards}
+  @keyframes hideat{to{opacity:0}}
+  .series i{width:16px;background:repeating-linear-gradient(135deg,#ffd23f 0 8px,#111 8px 16px)}
+  .series div{background:#111;color:#fff;padding:12px 20px}
+  .series b{display:block;font-size:30px;font-weight:900;letter-spacing:1px}
+  .series small{display:block;font-size:21px;font-family:"DejaVu Sans Mono",monospace;color:#ffd23f;letter-spacing:1px}
+
+  .opt{left:60px;top:250px;display:flex}
+  .opt .l{background:#111;color:#ffd23f;font-size:120px;font-weight:900;padding:0 34px;display:flex;align-items:center}
+  .opt .r{background:#ffd23f;padding:18px 30px}
+  .opt .r small{display:block;font-family:"DejaVu Sans Mono",monospace;font-size:30px;font-weight:700}
+  .opt .r b{display:block;font-size:62px;font-weight:900;line-height:1}
+  .green .l{background:#0f5132;color:#7dffb0}.green .r{background:#2fbf71;color:#04160c}
+
+  .sub{left:0;right:0;top:1400px;text-align:center}
+  .sub span{display:inline-block;background:#111;color:#fff;font-size:52px;font-weight:800;padding:12px 26px;border-radius:10px;max-width:900px}
+  .sub span em{font-style:normal;color:#ffd23f}
+
+  .stamp{left:600px;top:520px;background:#e5484d;color:#fff;font-size:42px;font-weight:900;padding:12px 22px;border-radius:10px;transform:rotate(8deg)}
+  @keyframes stamp{from{opacity:0;transform:rotate(8deg) scale(2.2)}to{opacity:1;transform:rotate(8deg) scale(1)}}
+
+  .fig{inset:0;background:#eef1f4;background-image:linear-gradient(#dfe5ec 2px,transparent 2px),linear-gradient(90deg,#dfe5ec 2px,transparent 2px);background-size:60px 60px;z-index:6}
+  .fig h2{position:absolute;left:70px;top:280px;margin:0;font-size:84px;font-weight:900;border-bottom:10px solid #c0392b;padding-bottom:6px}
+  .fig .b2{position:absolute;left:340px;top:740px;width:400px;height:360px;background:linear-gradient(#e85b4a,#b83a2c);clip-path:polygon(0 0,100% 0,86% 100%,14% 100%)}
+  .fig .b2:before{content:"";position:absolute;left:0;right:0;top:0;height:50px;background:#8fd0ff;border-radius:50%}
+  .fig .ph{position:absolute;left:470px;top:800px;width:110px;height:190px;border-radius:20px;background:#111;transform:rotate(25deg)}
+  .fig .ring{position:absolute;left:430px;top:760px;width:220px;height:260px;border:8px solid #c0392b;border-radius:50%;animation:pop .4s 7.2s both}
+  .lab{position:absolute;font-family:"DejaVu Sans Mono",monospace;font-size:34px;font-weight:700;background:#111;color:#fff;padding:6px 14px}
+  .fig .sub2{position:absolute;left:0;right:0;top:1400px;text-align:center}
+  .fig .sub2 span{display:inline-block;background:#111;color:#fff;font-size:52px;font-weight:800;padding:12px 26px;border-radius:10px}
+
+  .day{left:60px;top:470px;background:#111;color:#fff;padding:14px 26px}
+  .day small{display:block;font-family:"DejaVu Sans Mono",monospace;font-size:24px;color:#ffd23f}
+  .day b{font-size:88px;font-weight:900;line-height:1}
+  .bubble{left:560px;top:1050px;width:420px;background:#fff;border-radius:30px;box-shadow:0 16px 40px rgba(0,0,0,.25);padding:20px 22px}
+  .bubble small{display:block;font-size:22px;color:#888;margin-bottom:8px}
+  .bubble p{margin:0;background:#e9e9eb;border-radius:22px;padding:14px 18px;font-size:30px;font-weight:600}
+
+  .call{left:200px;top:330px;width:680px;height:1060px;border-radius:70px;background:#0f1b33;border:12px solid #1d2a47;box-shadow:0 40px 100px rgba(0,0,0,.5);overflow:hidden;z-index:7;color:#fff}
+  .call .c1{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fadeio .9s 17.15s both}
+  .call .c1 img{height:120px;background:#fff;border-radius:24px;padding:14px 22px}
+  .call .c1 b{font-size:54px;margin-top:40px}.call .c1 span{font-size:34px;color:#7cb4ff;margin-top:10px}
+  .call .c2{position:absolute;inset:0;padding:50px 34px;opacity:0;animation:pop .35s 17.95s both}
+  .call .c2 h4{margin:0 0 26px;font-size:30px;color:#7cb4ff;text-align:center}
+  .m{border-radius:26px;padding:18px 22px;font-size:32px;line-height:1.3;margin-bottom:18px;opacity:0;animation:pop .3s both}
+  .cu{background:#0a84ff;margin-left:90px}
+  .bo{background:#26324f;margin-right:60px}
+  .ok{display:inline-block;font-size:32px;font-weight:800;color:#0b5a2e;background:#d9f7e5;border-radius:999px;padding:10px 22px;opacity:0;animation:pop .3s 19s both}
+
+  .breaking{left:0;right:0;top:1150px}
+  .breaking .tag{display:inline-block;margin-left:60px;background:#c0392b;color:#fff;font-size:34px;font-weight:900;padding:8px 18px;letter-spacing:2px}
+  .breaking .hl{background:#fff;color:#111;font-size:46px;font-weight:900;padding:16px 60px;border-top:6px solid #c0392b}
+
+  .cta{inset:0;background:#0f1b33;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:0 90px 440px;box-sizing:border-box;z-index:9}
+  .cta .logo{height:110px;align-self:flex-start;background:#fff;border-radius:22px;padding:12px 20px;margin-bottom:46px}
+  .cta .q{font-size:46px;color:#ffd23f;font-weight:800;margin-bottom:20px}
+  .cta .t{font-size:84px;font-weight:900;line-height:1.05;letter-spacing:-2px}
+  .cta .t span{color:#2fbf71}
+  .cta p{font-size:44px;color:#c9d6f2;line-height:1.3;margin:30px 0 50px}
+  .cta .btn{align-self:flex-start;font-size:54px;font-weight:800;background:#2563c9;border-radius:999px;padding:28px 54px}
+  .cta small{display:block;margin-top:40px;font-size:30px;color:#8da0cc;font-family:"DejaVu Sans Mono",monospace}
+  .cta>*{opacity:0;animation:up .45s both}
+  @keyframes up{from{opacity:0;transform:translateY(36px)}to{opacity:1;transform:none}}
+
+  .step{opacity:0;animation:pop .3s both;margin-bottom:18px}
+  .step b{display:block;font-size:30px;color:#7cb4ff;margin-bottom:8px}
+  .step img{display:block;width:100%;border-radius:16px}
+  .ugly{left:110px;top:520px;width:860px;background:#fff;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.35);padding:34px 40px;z-index:6;font-family:"DejaVu Sans Mono",monospace}
+  .ugly .ph{width:100%;height:220px;background:#e4e6ea;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:30px;color:#8a8f99}
+  .ugly h4{margin:24px 0 10px;font-size:40px;line-height:1.15}
+  .ugly p{margin:0;font-size:28px;color:#555;line-height:1.35}
+  .ugly .pr{margin-top:16px;font-size:36px;font-weight:700}
+</style></head><body>
+  <div id="gl"></div>
+  <script type="module" src="./assets/byron3d/scene3.js"></script>
+
+  <div class="ov series"><i></i><div><b>BUSINESS SAFETY SERIES</b><small>MODULE 2: THE SUPPLIER STOCK FILE</small></div></div>
+
+  <div class="ov sub" style="animation:show 2.9s .2s both"><span>Your supplier just sent <em>1,174 new products.</em></span></div>
+
+  <div class="ov opt" style="animation:optin .35s 3.3s both,show 5.3s 3.3s both"><div class="l">A</div><div class="r"><small>OPTION A</small><b>LIST THEM<br>BY HAND</b></div></div>
+  <div class="ov stamp" style="animation:stamp .3s 4.6s both,show 1.2s 4.6s both">NOT RECOMMENDED</div>
+  <div class="ov sub" style="animation:show 1.3s 4.6s both"><span>This is <em>not</em> recommended.</span></div>
+  <div class="ov day" style="animation:show 1.3s 5.9s both"><small>TIME LAPSE · DAY 1</small><b>3 / 1,174</b></div>
+  <div class="ov day" style="animation:show 1.5s 7.15s both"><small>TIME LAPSE · DAY 9</small><b>4 / 1,174</b></div>
+  <div class="ov sub" style="animation:show 1.5s 7.1s both"><span>Weekend: <em>gone.</em></span></div>
+
+  <div class="ov opt" style="animation:optin .35s 8.6s both,show 4.5s 8.6s both"><div class="l">B</div><div class="r"><small>OPTION B</small><b>COPY &amp; PASTE<br>THE SUPPLIER FILE</b></div></div>
+  <div class="ov ugly" style="animation:pop .3s 10.0s both,show 3.1s 10.0s both">
+    <div class="ph">NO IMAGE</div>
+    <h4>PLSMA CTR 30A 230V STD/EU</h4>
+    <p>ITEM 40217-B. SEE SPEC SHT. QTY/BX 1. DESC N/A.</p>
+    <div class="pr">£0.00</div>
+  </div>
+  <div class="ov bubble" style="top:1150px;animation:pop .35s 11.0s both,show 2.1s 11.0s both"><small>Customer</small><p>is this in English?? 🤔</p></div>
+  <div class="ov sub" style="animation:show 1.4s 11.75s both"><span>Customers: <em>confused.</em></span></div>
+
+  <div class="ov opt green" style="animation:optin .35s 13.2s both,show 3.9s 13.2s both"><div class="l">✓</div><div class="r"><small>RECOMMENDED</small><b>THE CORRECT<br>METHOD</b></div></div>
+  <div class="ov sub" style="animation:show 1.5s 13.3s both"><span>Stay calm.</span></div>
+  <div class="ov sub" style="animation:show 2.2s 14.9s both"><span>And <em>call for backup.</em></span></div>
+
+  <div class="ov call" style="top:300px;height:1100px;animation:pop .35s 17.1s both,show 2.6s 17.1s both">
+    <div class="c1"><img src="assets/logo.png" alt=""><b>Calling Byron AI…</b><span>product listing automation</span></div>
+    <div class="c2"><h4>Real build for an online shop</h4>
+      <div class="step" style="animation-delay:18.0s"><b>1. Supplier stock file in</b><img src="assets/listing/s6.jpg" alt=""></div>
+      <div class="step" style="animation-delay:18.35s"><b>2. Every listing written</b><img src="assets/listing/s18_5.jpg" alt="" style="width:52%"></div>
+      <div class="step" style="animation-delay:18.7s"><b>3. Live on the website</b><img src="assets/listing/s41.jpg" alt=""></div>
+    </div>
+  </div>
+
+  <div class="ov breaking" style="animation:optin .4s 19.8s both,show 2.2s 19.8s both"><span class="tag">BREAKING</span><div class="hl">ONLINE SHOP LISTS 1,174 PRODUCTS IN ONE DAY</div></div>
+  <div class="ov sub" style="animation:show 2.1s 19.9s both"><span>Owner seen looking <em>very relaxed.</em></span></div>
+
+  <div class="ov cta" style="animation:show 4.2s 22s both;animation-name:ctain">
+    <img class="logo" style="animation-delay:22.1s" src="assets/logo.png" alt="Byron AI">
+    <div class="q" style="animation-delay:22.3s">So whatever you do…</div>
+    <div class="t" style="animation-delay:22.6s">don't list them by hand.<br><span>Automate it.</span></div>
+    <p style="animation-delay:23.2s">Byron AI turns supplier stock files into live product listings.</p>
+    <div class="btn" style="animation-delay:23.6s">Comment “LIST”</div>
+    <small style="animation-delay:24s">BUSINESS SAFETY SERIES · @byronsystems</small>
+  </div>
+  <style>@keyframes ctain{0%{opacity:0}5%,100%{opacity:1}}</style>
+</body></html>
