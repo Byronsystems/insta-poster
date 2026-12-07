@@ -1,0 +1,153 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0b1428;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#1c2f57,#0b1428 70%)}
+  .a{position:absolute;opacity:0}
+  @keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.3)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0;transform:translateY(-30px) scale(.9)}}
+  @keyframes hide{to{opacity:0}}
+  @keyframes slide{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+
+  .title{left:60px;right:60px;top:110px;text-align:center;animation:pop .45s .1s both}
+  .title small{display:inline-block;background:#2563c9;color:#fff;font-size:30px;font-weight:900;letter-spacing:4px;padding:8px 18px;border-radius:8px}
+  .title b{display:block;margin-top:16px;font-size:72px;font-weight:900;line-height:1;letter-spacing:-1px}
+
+  .board{left:50px;right:50px;top:330px;z-index:2}
+  .row{position:relative;display:flex;height:136px;margin-bottom:8px;background:#16233f;border-radius:14px;overflow:hidden;opacity:0;animation:slide .3s both}
+  .row .t{flex:none;width:150px;display:flex;align-items:center;justify-content:center;font-size:84px;font-weight:900;color:#1a1a1a}
+  .row .cells{flex:1;display:flex;gap:12px;align-items:center;padding:0 14px}
+  .S .t{background:#ff6b6b}.A .t{background:#ffa94d}.B .t{background:#ffd43b}.C .t{background:#e9f56a}.D .t{background:#8ce99a}.F .t{background:#74c0fc}
+
+  .tile{width:auto;min-width:300px;padding-right:20px!important;height:114px;border-radius:12px;background:#fff;color:#14161f;display:flex;align-items:center;gap:8px;padding:0 12px;box-sizing:border-box;opacity:0;animation:pop .4s both}
+  .tile svg,.tile img{flex:none;width:86px;height:86px;object-fit:contain}
+  .tile span{white-space:nowrap;font-size:30px;font-weight:900;line-height:1.05}
+  .tile.gold{width:auto;padding-right:24px;background:linear-gradient(135deg,#ffffff,#dbe8ff);box-shadow:0 0 0 4px #7cb4ff,0 0 50px #2563c9;animation:pop .5s both,shine 1s ease-in-out infinite alternate}
+  .tile.gold span{font-size:30px}
+  @keyframes shine{to{box-shadow:0 0 0 4px #7cb4ff,0 0 90px #2563c9}}
+
+  .slot{z-index:3;left:90px;right:90px;top:1230px;min-height:340px;padding-top:30px!important;padding-bottom:30px!important;border-radius:36px;background:#fff;color:#14161f;display:flex;align-items:center;gap:30px;padding:0 44px;box-sizing:border-box;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+  .slot svg,.slot img{flex:none;width:230px;height:230px;object-fit:contain}
+  .slot small{display:block;font-size:26px;font-weight:900;letter-spacing:4px;color:#8a90a6}
+  .slot b{display:block;font-size:64px;font-weight:900;line-height:1.02;margin-top:8px}
+  .verdict{display:inline-block;margin-top:18px;font-size:36px;font-weight:900;padding:8px 18px;border-radius:10px;opacity:0;animation:pop .35s both}
+  .verdict i{font-style:normal;font-weight:700}
+
+  .mystery{justify-content:center;background:#0b1428;color:#7cb4ff;border:6px dashed #7cb4ff}
+  .mystery b{font-size:220px;line-height:1;margin:0}
+  @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+
+  .rays{left:50%;top:1400px;width:1500px;height:1500px;margin:-750px 0 0 -750px;border-radius:50%;
+        background:repeating-conic-gradient(rgba(124,180,255,.18) 0 10deg,transparent 10deg 20deg);animation:rays 1.2s both,spin 8s linear infinite}
+  @keyframes rays{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+  @keyframes spin{to{rotate:360deg}}
+  .prod{background:linear-gradient(135deg,#fff,#e3eeff)}
+  .note{z-index:3;left:90px;right:90px;top:1590px;text-align:center;font-size:28px;color:#9aa3bd}
+
+  .agree{z-index:3;left:60px;right:60px;top:1250px;text-align:center}
+  .agree b{display:inline-block;background:#2563c9;color:#fff;font-size:66px;font-weight:900;padding:22px 40px;border-radius:20px;line-height:1.05}
+  .agree p{font-size:40px;font-weight:700;color:#c9d0e4;margin:26px 0 0}
+
+  .confetti{z-index:4}.confetti i{position:absolute;width:18px;height:30px;border-radius:4px;opacity:0;animation:fall 2.4s cubic-bezier(.3,.6,.6,1) both}
+  @keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}3%{opacity:1}100%{opacity:0;transform:translate(var(--x),900px) rotate(720deg)}}
+
+  .cta{inset:0;background:#f4f8ff;color:#0f1b33;display:flex;flex-direction:column;justify-content:center;padding:0 90px 420px;box-sizing:border-box;z-index:9}
+  .cta .logo{height:130px;align-self:flex-start;mix-blend-mode:multiply;margin-bottom:40px}
+  .cta .q{font-size:46px;color:#2563c9;font-weight:800;margin-bottom:20px}
+  .cta .t{font-size:92px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .cta .t span{color:#2563c9}
+  .cta p{font-size:42px;color:#3d4f78;line-height:1.3;margin:30px 0 50px}
+  .cta .btn{align-self:flex-start;font-size:50px;font-weight:800;color:#fff;background:#2563c9;border-radius:999px;padding:28px 54px}
+  .cta small{display:block;margin-top:40px;font-size:34px;color:#8a97b5;font-family:"DejaVu Sans Mono",monospace}
+  .cta>*{opacity:0;animation:in .45s both}
+</style></head><body>
+</head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="late" viewBox="0 0 100 100">
+    <rect x="8" y="26" width="64" height="46" rx="6" fill="#dbe8ff"/><path d="M8 30 L40 54 L72 30" stroke="#2563c9" stroke-width="5" fill="none"/>
+    <circle cx="70" cy="68" r="24" fill="#e5484d"/><path d="M70 54 V68 L80 74" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M14 86 q6 -6 12 0 q6 6 12 0" stroke="#8a90a6" stroke-width="3" fill="none"/>
+  </symbol>
+  <symbol id="soap" viewBox="0 0 100 100">
+    <rect x="30" y="14" width="40" height="74" rx="8" fill="#0f1b33"/><rect x="35" y="22" width="30" height="54" rx="3" fill="#7cb4ff"/>
+    <circle cx="24" cy="30" r="10" fill="#fff" stroke="#9fc3ff" stroke-width="3"/><circle cx="78" cy="22" r="8" fill="#fff" stroke="#9fc3ff" stroke-width="3"/>
+    <circle cx="80" cy="60" r="12" fill="#fff" stroke="#9fc3ff" stroke-width="3"/><circle cx="20" cy="70" r="7" fill="#fff" stroke="#9fc3ff" stroke-width="3"/>
+    <circle cx="52" cy="48" r="9" fill="#fff" opacity=".9"/><circle cx="44" cy="62" r="6" fill="#fff" opacity=".9"/>
+  </symbol>
+  <symbol id="recep" viewBox="0 0 100 100">
+    <circle cx="50" cy="34" r="17" fill="#f2c9a5"/><path d="M33 34 a17 17 0 0 1 34 0" stroke="#0f1b33" stroke-width="5" fill="none"/>
+    <rect x="28" y="30" width="8" height="14" rx="3" fill="#0f1b33"/><path d="M32 44 q2 10 14 10" stroke="#0f1b33" stroke-width="3" fill="none"/>
+    <path d="M20 92 q0 -32 30 -32 q30 0 30 32 Z" fill="#2563c9"/>
+    <circle cx="80" cy="22" r="15" fill="#2fbf71"/><text x="80" y="29" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Inter,DejaVu Sans,sans-serif">£</text>
+  </symbol>
+  <symbol id="bot" viewBox="0 0 100 100">
+    <path d="M50 10 V20" stroke="#2563c9" stroke-width="5"/><circle cx="50" cy="9" r="5" fill="#7cb4ff"/>
+    <rect x="18" y="20" width="64" height="50" rx="16" fill="#2563c9"/><rect x="26" y="30" width="48" height="30" rx="10" fill="#0b1428"/>
+    <circle cx="40" cy="45" r="6" fill="#7cffc4"/><circle cx="60" cy="45" r="6" fill="#7cffc4"/>
+    <rect x="12" y="38" width="6" height="16" rx="3" fill="#2563c9"/><rect x="82" y="38" width="6" height="16" rx="3" fill="#2563c9"/>
+    <path d="M30 74 H82 a8 8 0 0 1 8 8 v4 a8 8 0 0 1 -8 8 H40 L30 98 Z" fill="#fff" stroke="#2563c9" stroke-width="3"/>
+    <path d="M40 84 H78" stroke="#2563c9" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+</defs></svg>
+
+<div class="a title"><small>BUSINESS TIER LIST</small><b>Ranking ways to handle<br>customer enquiries</b></div>
+
+<div class="a board" style="opacity:1">
+  <div class="row S" style="animation-delay:.6s"><div class="t">S</div><div class="cells">
+    <div class="tile gold" style="animation-delay:23.4s"><svg><use href="#bot"/></svg><span>A BOOKING BOT<br>THAT ANSWERS FOR YOU</span></div>
+  </div></div>
+  <div class="row A" style="animation-delay:.75s"><div class="t">A</div><div class="cells"></div></div>
+  <div class="row B" style="animation-delay:.9s"><div class="t">B</div><div class="cells">
+    <div class="tile" style="animation-delay:16.35s"><svg><use href="#recep"/></svg><span>HIRING A<br>RECEPTIONIST</span></div>
+  </div></div>
+  <div class="row C" style="animation-delay:1.05s"><div class="t">C</div><div class="cells"></div></div>
+  <div class="row D" style="animation-delay:1.2s"><div class="t">D</div><div class="cells">
+    <div class="tile" style="animation-delay:10.95s"><svg><use href="#soap"/></svg><span>SOAPY HANDS,<br>MID-JOB</span></div>
+  </div></div>
+  <div class="row F" style="animation-delay:1.35s"><div class="t">F</div><div class="cells">
+    <div class="tile" style="animation-delay:5.35s"><svg><use href="#late"/></svg><span>REPLYING 3<br>DAYS LATER</span></div>
+  </div></div>
+</div>
+
+<div class="a slot" style="animation:in .35s 3.4s both,out .3s 8.1s forwards">
+  <svg><use href="#late"/></svg>
+  <div><small>NOW RANKING</small><b>Replying three<br>days later</b>
+  <div class="verdict" style="background:#74c0fc;animation-delay:5.35s">F TIER <i>· they've booked someone else</i></div></div>
+</div>
+<div class="a slot" style="animation:in .35s 8.3s both,out .3s 14.4s forwards">
+  <svg><use href="#soap"/></svg>
+  <div><small>NOW RANKING</small><b>Answering<br>mid-job, with<br>soapy hands</b>
+  <div class="verdict" style="background:#8ce99a;animation-delay:10.95s">D TIER <i>· wet phone, wrong price</i></div></div>
+</div>
+<div class="a slot" style="animation:in .35s 14.55s both,out .3s 19.5s forwards">
+  <svg><use href="#recep"/></svg>
+  <div><small>NOW RANKING</small><b>Hiring a<br>receptionist</b>
+  <div class="verdict" style="background:#ffd43b;animation-delay:16.35s">B TIER <i>· works, but costs a salary</i></div></div>
+</div>
+<div class="a slot mystery" style="animation:in .35s 19.7s both,shake .25s 20.1s 4,hide .15s 21.3s forwards"><b>?</b></div>
+<div class="a rays" style="animation-delay:21.35s;animation-name:rays,spin;animation-duration:1.2s,8s;animation-timing-function:ease,linear;animation-iteration-count:1,infinite;animation-fill-mode:both,none"></div>
+<div class="a slot prod" style="animation:pop .45s 21.35s both,out .3s 27.25s forwards">
+  <svg><use href="#bot"/></svg>
+  <div><small>S TIER</small><b style="font-size:56px">A booking bot<br>that answers<br>for you</b>
+  <div class="verdict" style="background:#2563c9;color:#fff;font-size:30px;animation-delay:23.55s">Quotes from your price list, books into your calendar</div></div>
+</div>
+<div class="a confetti" style="left:540px;top:400px;opacity:1">
+  <i style="background:#7cb4ff;--x:-420px;animation-delay:23.4s"></i><i style="background:#ff6b6b;--x:-300px;animation-delay:23.45s"></i>
+  <i style="background:#74c0fc;--x:-160px;animation-delay:23.5s"></i><i style="background:#8ce99a;--x:-60px;animation-delay:23.42s"></i>
+  <i style="background:#ffa94d;--x:80px;animation-delay:23.48s"></i><i style="background:#ffd43b;--x:200px;animation-delay:23.4s"></i>
+  <i style="background:#ff6b6b;--x:320px;animation-delay:23.52s"></i><i style="background:#7cb4ff;--x:440px;animation-delay:23.46s"></i>
+  <i style="background:#fff;--x:-240px;animation-delay:23.6s"></i><i style="background:#fff;--x:260px;animation-delay:23.62s"></i>
+</div>
+
+<div class="a agree" style="animation:in .4s 27.4s both"><b>Agree?</b><p>Drop your tier list in the comments.</p></div>
+
+<div class="a cta" style="animation:in .3s 30.6s both">
+  <img class="logo" src="assets/logo-transparent.png" alt="Byron AI" style="animation-delay:30.7s">
+  <div class="q" style="animation-delay:30.8s">Want an S tier inbox?</div>
+  <div class="t" style="animation-delay:30.95s">Get a <span>booking bot.</span></div>
+  <p style="animation-delay:31.15s">Built around your prices, your calendar and your tone.</p>
+  <div class="btn" style="animation-delay:31.35s">DM us “AUTO”</div>
+  <small style="animation-delay:31.55s">@byronsystems</small>
+</div>
+</body></html>
