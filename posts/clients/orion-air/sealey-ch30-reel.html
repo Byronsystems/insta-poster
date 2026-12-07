@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#fff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sc{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}5%,95%{opacity:1}100%{opacity:0}}
+  @keyframes last{0%{opacity:0}10%,100%{opacity:1}}
+  .up{opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  @keyframes slidein{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+  .logo{position:absolute;left:90px;top:120px;height:64px}
+
+  /* 1 hook */
+  .s1{background:#0f1b33;color:#fff;animation:show 3s 0s both}
+  .s1 .c{position:absolute;left:90px;right:90px;top:520px}
+  .s1 b{display:block;font-size:130px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s1 b span{color:#ff9f1c}
+  .s1 small{display:block;margin-top:50px;font-size:46px;color:#9fb0d4;font-weight:600}
+
+  /* 2 hero */
+  .s2{animation:show 3.9s 2.8s both;background:radial-gradient(circle at 50% 45%,#fff 0,#eef2f8 75%)}
+  .hero{position:absolute;left:40px;right:40px;top:380px;height:900px;display:flex;align-items:center;justify-content:center}
+  .hero img{height:780px;mix-blend-mode:multiply;animation:slidein .7s 2.9s cubic-bezier(.2,.9,.2,1) both,zoom 4s 2.9s ease-out both}
+  .s2 .tx{position:absolute;left:90px;right:90px;top:1270px}
+  .tag{display:inline-block;background:#e0262d;color:#fff;font-size:32px;font-weight:800;letter-spacing:3px;padding:10px 22px;border-radius:10px}
+  .s2 h1{margin:22px 0 0;font-size:100px;font-weight:900;letter-spacing:-2px;line-height:1}
+  .s2 p{margin:16px 0 0;font-size:48px;color:#4a5a78;font-weight:600}
+
+  /* 3 features */
+  .s3{animation:show 9.5s 6.5s both;background:#f3f6fb}
+  .s3 .top{position:absolute;left:0;right:0;top:220px;text-align:center}
+  .s3 .top img{height:400px;mix-blend-mode:multiply}
+  .s3 .top small{display:block;font-size:34px;font-weight:800;letter-spacing:3px;color:#e0262d;margin-top:-10px}
+  .feats{position:absolute;left:80px;right:80px;top:760px}
+  .f{display:flex;align-items:center;gap:34px;background:#fff;border-radius:34px;padding:30px 36px;margin-bottom:26px;box-shadow:0 14px 34px rgba(15,27,51,.08);opacity:0;animation:up .5s both}
+  .f i{flex:none;width:120px;height:120px;border-radius:30px;background:#0f1b33;color:#fff;font-style:normal;font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .f img{flex:none;width:120px;height:120px;border-radius:30px;object-fit:contain;mix-blend-mode:multiply}
+  .f b{display:block;font-size:52px;font-weight:900;line-height:1.08}
+  .f small{display:block;font-size:34px;color:#4a5a78;margin-top:6px;font-weight:600}
+
+  /* 4 options */
+  .s4{animation:show 5.6s 15.8s both;background:#fff}
+  .s4 .c{position:absolute;left:90px;right:90px;top:250px}
+  .s4 h2{margin:0;font-size:84px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .s4 h2 span{color:#e0262d}
+  .s4 .pk{display:block;width:760px;margin:40px auto 30px;border-radius:30px}
+  .chip{display:inline-block;font-size:42px;font-weight:800;border:4px solid #0f1b33;border-radius:999px;padding:16px 30px;margin:0 14px 18px 0;opacity:0;animation:up .45s both}
+
+  /* 5 cta */
+  .s5{animation:last 4s 21.1s both;background:#0f1b33;color:#fff}
+  .s5 .c{position:absolute;left:90px;right:90px;top:430px}
+  .s5 .lg{height:80px;background:#fff;border-radius:18px;padding:16px 24px}
+  .s5 h2{margin:50px 0 0;font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .s5 h2 span{color:#ff9f1c}
+  .s5 p{font-size:44px;color:#c9d6f2;line-height:1.3;margin:30px 0 56px}
+  .btn{display:inline-block;font-size:52px;font-weight:800;background:#e0262d;border-radius:999px;padding:30px 58px}
+  .s5 small{display:block;margin-top:44px;font-size:36px;color:#9fb0d4}
+
+  .timer{display:inline-block;background:#0f1b33;color:#fff;border-radius:24px;padding:14px 30px;font-size:40px;font-weight:800;margin-top:16px;animation:up .45s 6.7s both;opacity:0}
+  .timer span{color:#7dffb0;font-family:"DejaVu Sans Mono",monospace}
+  .cards{display:grid;grid-template-columns:1fr;gap:24px;margin-top:40px}
+  .card{display:flex;align-items:center;gap:30px;background:#f3f6fb;border-radius:32px;padding:20px 30px;opacity:0;animation:up .45s both}
+  .card img{flex:none;width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply}
+  .card b{display:block;font-size:54px;font-weight:900}
+  .card small{display:block;font-size:36px;color:#4a5a78;font-weight:600;margin-top:6px}
+</style></head><body>
+
+<section class="sc s1"><div class="c">
+  <b class="up" style="animation-delay:.25s">Freezing</b>
+  <b class="up" style="animation-delay:.7s">workshop</b>
+  <b class="up" style="animation-delay:1.2s"><span>every morning?</span></b>
+</div></section>
+
+<section class="sc s2">
+  <img class="logo" src="logo.png" alt="Orion Air">
+  <div class="hero"><img src="infrared/ch30-crop.png" alt=""></div>
+  <div class="tx">
+    <span class="tag up" style="animation-delay:3.3s">CERAMIC HEATER · 7-DAY TIMER</span>
+    <h1 class="up" style="animation-delay:3.5s">Sealey CH30</h1>
+    <p class="up" style="animation-delay:3.8s">For workshops and garages</p>
+  </div>
+</section>
+
+<section class="sc s3">
+  <div class="top"><img src="infrared/ch30-crop.png" alt=""><br><span class="timer">MON–SUN · <span>07:00 ON</span></span></div>
+  <div class="feats">
+    <div class="f" style="animation-delay:6.7s"><i>1</i><div><b>Built-in 7-day timer</b><small>Set it once for the week</small></div></div>
+    <div class="f" style="animation-delay:9s"><i>2</i><div><b>Switches on for you</b><small>At the times you choose</small></div></div>
+    <div class="f" style="animation-delay:12.2s"><i>3</i><div><b>Two heat levels</b><small>1.4kW or 2.8kW</small></div></div>
+    <div class="f" style="animation-delay:13.9s"><i>4</i><div><b>3-pin plug included</b><small>Supplied with cable, 220V</small></div></div>
+  </div>
+</section>
+
+<section class="sc s4"><div class="c">
+  <h2 class="up" style="animation-delay:16s">Pick your <span>model</span></h2>
+  <div class="cards">
+    <div class="card" style="animation-delay:16.3s"><img src="infrared/ch30-crop.png" alt=""><div><b>CH30</b><small>Floor stand, 220V</small></div></div>
+    <div class="card" style="animation-delay:17.6s"><img src="infrared/ch30s-crop.png" alt=""><div><b>CH30S</b><small>Foldable tripod stand</small></div></div>
+    <div class="card" style="animation-delay:19s"><img src="infrared/ir14-crop.png" alt=""><div><b>IR14110V</b><small>110V site model</small></div></div>
+  </div>
+</div></section>
+
+<section class="sc s5"><div class="c">
+  <img class="lg up" src="logo.png" alt="Orion Air" style="animation-delay:21.2s">
+  <h2 class="up" style="animation-delay:21.4s">Shop <span>Sealey heaters</span> at Orion Air Sales.</h2>
+  <p class="up" style="animation-delay:21.7s">Timer heaters for workshops, garages and sites.</p>
+  <span class="btn up" style="animation-delay:22s">orionairsales.co.uk</span>
+  <small class="up" style="animation-delay:22.3s">01234 841221</small>
+</div></section>
+</body></html>
