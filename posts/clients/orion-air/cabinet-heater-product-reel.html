@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#fff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sc{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}5%,95%{opacity:1}100%{opacity:0}}
+  @keyframes last{0%{opacity:0}10%,100%{opacity:1}}
+  .up{opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  @keyframes slidein{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+  .logo{position:absolute;left:90px;top:120px;height:64px}
+
+  /* 1 hook */
+  .s1{background:#0f1b33;color:#fff;animation:show 2.9s 0s both}
+  .s1 .c{position:absolute;left:90px;right:90px;top:520px}
+  .s1 b{display:block;font-size:130px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s1 b span{color:#ff9f1c}
+  .s1 small{display:block;margin-top:50px;font-size:46px;color:#9fb0d4;font-weight:600}
+
+  /* 2 hero */
+  .s2{animation:show 3.8s 2.7s both;background:radial-gradient(circle at 50% 45%,#fff 0,#eef2f8 75%)}
+  .hero{position:absolute;left:40px;right:40px;top:380px;height:900px;display:flex;align-items:center;justify-content:center}
+  .hero img{height:820px;mix-blend-mode:multiply;animation:slidein .7s 2.8s cubic-bezier(.2,.9,.2,1) both,zoom 4s 2.8s ease-out both}
+  .s2 .tx{position:absolute;left:90px;right:90px;top:1270px}
+  .tag{display:inline-block;background:#e0262d;color:#fff;font-size:32px;font-weight:800;letter-spacing:3px;padding:10px 22px;border-radius:10px}
+  .s2 h1{margin:22px 0 0;font-size:100px;font-weight:900;letter-spacing:-2px;line-height:1}
+  .s2 p{margin:16px 0 0;font-size:48px;color:#4a5a78;font-weight:600}
+
+  /* 3 features */
+  .s3{animation:show 8.8s 6.3s both;background:#f3f6fb}
+  .s3 .top{position:absolute;left:0;right:0;top:220px;text-align:center}
+  .s3 .top img{height:400px;mix-blend-mode:multiply}
+  .s3 .top small{display:block;font-size:34px;font-weight:800;letter-spacing:3px;color:#e0262d;margin-top:-10px}
+  .feats{position:absolute;left:80px;right:80px;top:760px}
+  .f{display:flex;align-items:center;gap:34px;background:#fff;border-radius:34px;padding:30px 36px;margin-bottom:26px;box-shadow:0 14px 34px rgba(15,27,51,.08);opacity:0;animation:up .5s both}
+  .f i{flex:none;width:120px;height:120px;border-radius:30px;background:#0f1b33;color:#fff;font-style:normal;font-size:60px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .f img{flex:none;width:120px;height:120px;border-radius:30px;object-fit:contain;mix-blend-mode:multiply}
+  .f b{display:block;font-size:52px;font-weight:900;line-height:1.08}
+  .f small{display:block;font-size:34px;color:#4a5a78;margin-top:6px;font-weight:600}
+
+  /* 4 options */
+  .s4{animation:show 3.6s 14.9s both;background:#fff}
+  .s4 .c{position:absolute;left:90px;right:90px;top:250px}
+  .s4 h2{margin:0;font-size:84px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .s4 h2 span{color:#e0262d}
+  .s4 .pk{display:block;width:760px;margin:40px auto 30px;border-radius:30px}
+  .chip{display:inline-block;font-size:42px;font-weight:800;border:4px solid #0f1b33;border-radius:999px;padding:16px 30px;margin:0 14px 18px 0;opacity:0;animation:up .45s both}
+
+  /* 5 cta */
+  .s6{animation:last 4s 25.6s both;background:#0f1b33;color:#fff}.s6 .c{position:absolute;left:90px;right:90px;top:430px}.s5{animation:show 7.4s 18.3s both;background:#fff;background:#0f1b33;color:#fff}
+  .s6 .c{position:absolute;left:90px;right:90px;top:430px}
+  .s6 .lg{height:80px;background:#fff;border-radius:18px;padding:16px 24px}
+  .s6 h2{margin:50px 0 0;font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .s6 h2 span{color:#ff9f1c}
+  .s6 p{font-size:44px;color:#c9d6f2;line-height:1.3;margin:30px 0 56px}
+  .btn{display:inline-block;font-size:52px;font-weight:800;background:#e0262d;border-radius:999px;padding:30px 58px}
+  .s6 small{display:block;margin-top:44px;font-size:36px;color:#9fb0d4}
+
+  .timer{display:inline-block;background:#0f1b33;color:#fff;border-radius:24px;padding:14px 30px;font-size:40px;font-weight:800;margin-top:16px;animation:up .45s 6.7s both;opacity:0}
+  .timer span{color:#7dffb0;font-family:"DejaVu Sans Mono",monospace}
+  .cards{display:grid;grid-template-columns:1fr;gap:24px;margin-top:40px}
+  .card{display:flex;align-items:center;gap:30px;background:#f3f6fb;border-radius:32px;padding:20px 30px;opacity:0;animation:up .45s both}
+  .card img{flex:none;width:220px;height:220px;object-fit:contain;mix-blend-mode:multiply}
+  .card b{display:block;font-size:54px;font-weight:900}
+  .card small{display:block;font-size:36px;color:#4a5a78;font-weight:600;margin-top:6px}
+
+  .db{position:absolute;right:70px;top:300px;background:#0f1b33;color:#fff;border-radius:36px;padding:26px 36px;text-align:center;opacity:0;animation:pop2 .45s 7s both;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+  @keyframes pop2{0%{opacity:0;transform:scale(.5) rotate(-6deg)}70%{opacity:1;transform:scale(1.08) rotate(2deg)}100%{opacity:1;transform:rotate(2deg)}}
+  .db small{display:block;font-size:28px;font-weight:800;letter-spacing:3px;color:#ff9f1c}
+  .db b{display:block;font-size:110px;font-weight:900;line-height:1}
+  .db .bars{display:flex;gap:8px;justify-content:center;margin-top:10px;height:50px;align-items:flex-end}
+  .db .bars i{width:14px;border-radius:7px;background:#7dffb0}
+  .specs{position:absolute;left:80px;right:80px;top:700px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .sp{background:#fff;border-radius:32px;padding:30px 34px;box-shadow:0 14px 34px rgba(15,27,51,.08);opacity:0;animation:up .45s both}
+  .sp b{display:block;font-size:88px;font-weight:900;line-height:1;color:#e0262d}
+  .sp small{display:block;font-size:34px;color:#4a5a78;font-weight:700;margin-top:8px}
+  .ticks{position:absolute;left:80px;right:80px;top:1050px}
+  .tk{display:flex;align-items:center;gap:24px;font-size:50px;font-weight:800;margin-bottom:22px;opacity:0;animation:up .45s both}
+  .tk i{flex:none;width:72px;height:72px;border-radius:50%;background:#2fbf71;color:#fff;font-style:normal;font-size:44px;display:flex;align-items:center;justify-content:center}
+
+  .s5{background:#fff!important;color:#0f1b33!important}
+  .s5 .c{position:absolute;left:90px;right:90px;top:250px}
+  .s5 h2{margin:0;font-size:84px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .s5 h2 span{color:#e0262d}
+  .made{position:absolute;left:90px;right:90px;top:420px}
+  .made h2{margin:0 0 50px;font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .made h2 span{color:#e0262d}
+  .pl{display:flex;align-items:center;gap:30px;background:#f3f6fb;border-radius:34px;padding:34px 40px;margin-bottom:26px;font-size:56px;font-weight:900;opacity:0;animation:up .45s both}
+  .pl i{flex:none;width:24px;height:90px;border-radius:12px;background:#e0262d}
+</style></head><body>
+
+<section class="sc s1"><div class="c">
+  <b class="up" style="animation-delay:.25s">Big building?</b>
+  <b class="up" style="animation-delay:1.1s"><span>Heat it properly.</span></b>
+</div></section>
+
+<section class="sc s2">
+  <img class="logo" src="logo.png" alt="Orion Air">
+  <div class="hero"><img src="cabinet/comfort35-crop.png" alt=""></div>
+  <div class="tx">
+    <span class="tag up" style="animation-delay:3.2s">OIL-FIRED CABINET HEATER</span>
+    <h1 class="up" style="animation-delay:3.4s">Arcotherm Comfort 35</h1>
+    <p class="up" style="animation-delay:3.7s">Ready to run</p>
+  </div>
+</section>
+
+<section class="sc s3">
+  <div class="top"><img src="cabinet/comfort35-crop.png" alt="" style="height:380px"></div>
+  <div class="specs">
+    <div class="sp" style="animation-delay:6.6s"><b>30kW</b><small>Heat output</small></div>
+    <div class="sp" style="animation-delay:8.1s"><b>65L</b><small>Oil tank</small></div>
+  </div>
+  <div class="ticks">
+    <div class="tk" style="animation-delay:10.6s"><i>✓</i>Burner included</div>
+    <div class="tk" style="animation-delay:11.3s"><i>✓</i>Tank included</div>
+    <div class="tk" style="animation-delay:12s"><i>✓</i>Thermostat included</div>
+    <div class="tk" style="animation-delay:13.2s"><i>✓</i>Ready to run</div>
+  </div>
+</section>
+
+<section class="sc s4"><div class="made">
+  <h2 class="up" style="animation-delay:15s">Made for <span>big spaces</span></h2>
+  <div class="pl" style="animation-delay:15.5s"><i></i>Warehouses &amp; factories</div>
+  <div class="pl" style="animation-delay:16.2s"><i></i>Workshops &amp; bodyshops</div>
+  <div class="pl" style="animation-delay:16.9s"><i></i>Showrooms</div>
+</div></section>
+
+<section class="sc s5"><div class="c">
+  <h2 class="up" style="animation-delay:18.5s">Need <span>more heat?</span></h2>
+  <div class="cards">
+    <div class="card" style="animation-delay:19.6s"><img src="cabinet/sp100-crop.png" alt=""><div><b>Arcotherm SP</b><small>115kW to 230kW<br>Stainless combustion chamber</small></div></div>
+    <div class="card" style="animation-delay:21.6s"><img src="cabinet/cxo30-crop.png" alt=""><div><b>Powrmatic CXO</b><small>30kW to 300kW<br>Ducted or free-blowing</small></div></div>
+  </div>
+</div></section>
+
+<section class="sc s6"><div class="c">
+  <img class="lg up" src="logo.png" alt="Orion Air" style="animation-delay:25.7s">
+  <h2 class="up" style="animation-delay:25.9s">Shop <span>cabinet heaters</span> at Orion Air Sales.</h2>
+  <p class="up" style="animation-delay:26.2s">Not sure what size you need? Give us a call.</p>
+  <span class="btn up" style="animation-delay:26.5s">orionairsales.co.uk</span>
+  <small class="up" style="animation-delay:26.8s">01234 841221</small>
+</div></section>
+</body></html>
