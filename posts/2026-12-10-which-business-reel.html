@@ -1,0 +1,88 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#f4f8ff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sc{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}3%,97%{opacity:1}100%{opacity:0}}
+  @keyframes last{0%{opacity:0}8%,100%{opacity:1}}
+  .up{opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes slam{0%{opacity:0;transform:scale(1.6)}60%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:none}}
+  @keyframes rise{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
+  .logo{position:absolute;left:90px;top:120px;height:96px;mix-blend-mode:multiply}
+
+  .s0 .c{position:absolute;left:90px;right:90px;top:560px}
+  .s0 h1{margin:0;font-size:130px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s0 h1 span{color:#2563c9}
+  .s0 p{font-size:52px;font-weight:700;color:#5b6b85;margin-top:40px}
+
+  .bz{color:#fff}
+  .cnt{position:absolute;right:90px;top:150px;font-size:44px;font-weight:900;opacity:.7}
+  .bz .k{position:absolute;left:90px;top:520px;font-size:46px;font-weight:900;letter-spacing:6px;opacity:.75}
+  .nm{position:absolute;left:90px;right:90px;top:590px;margin:0;font-size:150px;font-weight:900;line-height:.98;letter-spacing:-4px;opacity:0;animation:slam .5s cubic-bezier(.2,.8,.2,1) both;transform-origin:left center}
+  .cd{position:absolute;left:70px;right:70px;top:1100px;background:#fff;color:#0f1b33;border-radius:44px;padding:50px 50px;display:flex;gap:36px;align-items:center;box-shadow:0 30px 60px rgba(0,0,0,.25);opacity:0;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+  .ys{flex:none;width:120px;height:120px;border-radius:50%;color:#fff;font-size:70px;font-weight:900;display:flex;align-items:center;justify-content:center}
+  .cd b{font-size:62px;font-weight:900;line-height:1.1}
+
+  .s5 .c{position:absolute;left:90px;right:90px;top:430px}
+  .s5 .lg{height:130px;mix-blend-mode:multiply}
+  .s5 h2{margin:50px 0 0;font-size:104px;font-weight:900;line-height:1.03;letter-spacing:-3px}
+  .s5 h2 span{color:#2563c9}
+  .s5 p{font-size:44px;color:#3d4f78;line-height:1.3;margin:36px 0 60px}
+  .btn{display:inline-block;font-size:56px;font-weight:800;color:#fff;background:#2563c9;border-radius:999px;padding:30px 60px}
+  .s5 small{display:block;margin-top:44px;font-size:38px;color:#8a97b5}
+</style></head><body>
+
+<section class="sc s0" style="animation:show 3.85s 0s both">
+  <img class="logo up" src="assets/logo-transparent.png" alt="Byron AI" style="animation-delay:.1s">
+  <div class="c">
+    <h1 class="up" style="animation-delay:.3s">Does AI work for <span>your business?</span></h1>
+    <p class="up" style="animation-delay:2s">Let's find out.</p>
+  </div>
+</section>
+
+<section class="sc bz" style="background:#2563c9;animation:show 5.45s 3.85s both">
+  <div class="cnt">1 / 6</div>
+  <div class="k up" style="animation-delay:4.00s">WORKS FOR</div>
+  <h2 class="nm" style="animation-delay:4.10s">Plumbers</h2>
+  <div class="cd" style="animation-delay:5.10s"><span class="ys" style="background:#2563c9">✓</span><b>Answers enquiries and sends quotes from your price list</b></div>
+</section>
+<section class="sc bz" style="background:#c2417a;animation:show 4.85s 9.25s both">
+  <div class="cnt">2 / 6</div>
+  <div class="k up" style="animation-delay:9.40s">WORKS FOR</div>
+  <h2 class="nm" style="animation-delay:9.50s">Hair salons</h2>
+  <div class="cd" style="animation-delay:10.50s"><span class="ys" style="background:#c2417a">✓</span><b>Books appointments straight into your calendar</b></div>
+</section>
+<section class="sc bz" style="background:#1f9e6e;animation:show 4.75s 14.05s both">
+  <div class="cnt">3 / 6</div>
+  <div class="k up" style="animation-delay:14.20s">WORKS FOR</div>
+  <h2 class="nm" style="animation-delay:14.30s">Dog groomers</h2>
+  <div class="cd" style="animation-delay:15.30s"><span class="ys" style="background:#1f9e6e">✓</span><b>Sends reminders before every appointment</b></div>
+</section>
+<section class="sc bz" style="background:#e06a1b;animation:show 4.85s 18.75s both">
+  <div class="cnt">4 / 6</div>
+  <div class="k up" style="animation-delay:18.90s">WORKS FOR</div>
+  <h2 class="nm" style="animation-delay:19.00s">Personal trainers</h2>
+  <div class="cd" style="animation-delay:20.00s"><span class="ys" style="background:#e06a1b">✓</span><b>Handles rescheduling, so you don't have to</b></div>
+</section>
+<section class="sc bz" style="background:#6a4bd6;animation:show 5.05s 23.55s both">
+  <div class="cnt">5 / 6</div>
+  <div class="k up" style="animation-delay:23.70s">WORKS FOR</div>
+  <h2 class="nm" style="animation-delay:23.80s">Cleaners</h2>
+  <div class="cd" style="animation-delay:24.80s"><span class="ys" style="background:#6a4bd6">✓</span><b>Follows up with customers and asks for reviews</b></div>
+</section>
+<section class="sc bz" style="background:#0f1b33;animation:show 5.65s 28.55s both">
+  <div class="cnt">6 / 6</div>
+  <div class="k up" style="animation-delay:28.70s">WORKS FOR</div>
+  <h2 class="nm" style="animation-delay:28.80s">Driving instructors</h2>
+  <div class="cd" style="animation-delay:29.80s"><span class="ys" style="background:#0f1b33">✓</span><b>Answers questions, even after you've clocked off</b></div>
+</section>
+
+<section class="sc s5" style="animation:last 5.5s 34.1s both"><div class="c">
+  <img class="lg up" src="assets/logo-transparent.png" alt="Byron AI" style="animation-delay:34.2s">
+  <h2 class="up" style="animation-delay:34.4s">Take bookings or give quotes? <span>It can work for you.</span></h2>
+  <p class="up" style="animation-delay:34.8s">Built around your prices, your calendar and your tone.</p>
+  <span class="btn up" style="animation-delay:37.4s">DM us “AUTO”</span>
+  <small class="up" style="animation-delay:37.7s">@byronsystems</small>
+</div></section>
+</body></html>
