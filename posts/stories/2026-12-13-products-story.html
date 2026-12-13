@@ -1,0 +1,111 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#f4f8ff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sl{position:absolute;inset:0;display:none}
+  .logo{position:absolute;left:90px;top:150px;height:90px;mix-blend-mode:multiply}
+  .bar{position:absolute;left:90px;right:90px;top:110px;display:flex;gap:12px}
+  .bar i{flex:1;height:10px;border-radius:5px;background:#d6e0f2}
+  .bar i.on{background:#2563c9}
+  h1{margin:0;font-size:124px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  h1 span,h2 span{color:#2563c9}
+  h2{margin:0;font-size:100px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .c{position:absolute;left:90px;right:90px}
+  .k{display:inline-block;font-size:40px;font-weight:900;letter-spacing:4px;color:#fff;background:#e0364a;border-radius:14px;padding:12px 26px;margin-bottom:34px}
+  .k.b{background:#2563c9}.k.g{background:#2fbf71}
+
+  /* slide 1: spreadsheet grind */
+  .sheet{position:absolute;left:70px;right:70px;top:1230px;background:#fff;border-radius:36px;box-shadow:0 20px 50px rgba(15,27,51,.1);overflow:hidden}
+  .row{display:flex;border-bottom:3px solid #eef2f8;font-size:38px;font-weight:700;color:#5b6b85}
+  .row div{padding:26px 28px}
+  .row div:first-child{width:140px;color:#8a97b5}
+  .row.h{background:#0f1b33;color:#fff}.row.h div{color:#fff;font-weight:900}
+  .row .ph{color:#c3cbdb;font-style:italic}
+  .cnt{position:absolute;right:90px;top:1150px;font-size:42px;font-weight:900;color:#e0364a}
+
+  /* slide 2: checklist */
+  .list{position:absolute;left:70px;right:70px;top:880px}
+  .li{display:flex;align-items:center;gap:30px;background:#fff;border-radius:30px;padding:30px 36px;margin-bottom:22px;font-size:52px;font-weight:800;box-shadow:0 12px 30px rgba(15,27,51,.06)}
+  .li i{flex:none;width:70px;height:70px;border-radius:18px;border:6px solid #d6dce8;box-sizing:border-box}
+  .times{font-size:46px;font-weight:800;color:#5b6b85;margin-top:40px}
+  .times b{color:#e0364a}
+
+  /* slide 3: flow */
+  .flow{position:absolute;left:70px;right:70px;top:880px}
+  .bx{background:#fff;border-radius:36px;padding:38px 44px;box-shadow:0 16px 40px rgba(15,27,51,.08)}
+  .bx small{display:block;font-size:34px;font-weight:900;letter-spacing:3px;color:#8a97b5}
+  .bx b{display:block;font-size:60px;font-weight:900;margin-top:8px}
+  .arrow{text-align:center;font-size:90px;color:#2563c9;line-height:1.2;margin:6px 0}
+  .bx.ai{background:#2563c9;color:#fff}.bx.ai small{color:#cfe0ff}
+  .tags{margin-top:18px}
+  .tags span{display:inline-block;font-size:36px;font-weight:800;background:#e3ecfb;color:#2563c9;border-radius:999px;padding:12px 26px;margin:10px 12px 0 0}
+
+  /* slide 4: CTA */
+  .s4{background:#0f1b33;color:#fff}
+  .s4 .lgw{position:absolute;left:90px;top:150px;height:84px;background:#fff;border-radius:18px;padding:14px 22px}
+  .s4 h1 span{color:#5aa9ff}
+  .s4 p{font-size:50px;color:#c9d6f2;line-height:1.3;margin:40px 0 0;font-weight:600}
+  .stick{position:absolute;left:140px;right:140px;top:1330px;height:190px;border:6px dashed #5aa9ff;border-radius:40px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:800;color:#5aa9ff}
+  .point{position:absolute;left:0;right:0;top:1190px;text-align:center;font-size:110px}
+  .s4 small{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:40px;color:#9fb0d4;font-weight:700}
+</style></head><body>
+
+<section class="sl" id="s1">
+  <img class="logo" src="../assets/logo-transparent.png" alt="Byron AI">
+  <div class="c" style="top:420px">
+    <span class="k">BE HONEST</span>
+    <h1>Still adding products to your website <span>manually?</span></h1>
+  </div>
+  <div class="cnt">Product 47 of 312…</div>
+  <div class="sheet">
+    <div class="row h"><div>#</div><div>Title</div></div>
+    <div class="row"><div>45</div><div>Done</div></div>
+    <div class="row"><div>46</div><div>Done</div></div>
+    <div class="row"><div>47</div><div class="ph">Typing…</div></div>
+    <div class="row"><div>48</div><div class="ph">…</div></div>
+    <div class="row"><div>49</div><div class="ph">…</div></div>
+  </div>
+</section>
+
+<section class="sl" id="s2">
+  <img class="logo" src="../assets/logo-transparent.png" alt="Byron AI">
+  <div class="c" style="top:380px">
+    <h2>Every single product means…</h2>
+  </div>
+  <div class="list">
+    <div class="li"><i></i>Writing a title</div>
+    <div class="li"><i></i>Writing a description</div>
+    <div class="li"><i></i>Copying the specs</div>
+    <div class="li"><i></i>Picking the category</div>
+    <div class="times">…then doing it all again <b>for the next one.</b></div>
+  </div>
+</section>
+
+<section class="sl" id="s3">
+  <img class="logo" src="../assets/logo-transparent.png" alt="Byron AI">
+  <div class="c" style="top:380px">
+    <span class="k g">THERE'S A BETTER WAY</span>
+    <h2>Let <span>AI</span> write your product listings.</h2>
+  </div>
+  <div class="flow">
+    <div class="bx"><small>YOU GIVE IT</small><b>Your supplier's product list</b></div>
+    <div class="arrow">↓</div>
+    <div class="bx ai"><small>AI WRITES</small><b>Ready-to-upload listings</b>
+      <div class="tags"><span>Titles</span><span>Descriptions</span><span>Specs</span></div></div>
+    <div class="arrow">↓</div>
+    <div class="bx"><small>YOU</small><b>Check it and upload</b></div>
+  </div>
+</section>
+
+<section class="sl s4" id="s4">
+  <img class="lgw" src="../assets/logo-transparent.png" alt="Byron AI">
+  <div class="c" style="top:420px">
+    <h1>Want it set up for <span>your shop?</span></h1>
+    <p>Follow the link to take action.</p>
+  </div>
+  <div class="point">👇</div>
+  
+  <small>@byronsystems</small>
+</section>
+<script>var n=(location.hash||'#1').slice(1);document.getElementById('s'+n).style.display='block';</script>
+</body></html>
