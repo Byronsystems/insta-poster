@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  @property --n{syntax:'<integer>';inherits:false;initial-value:0}
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#f4f8ff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sc{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}4%,96%{opacity:1}100%{opacity:0}}
+  @keyframes last{0%{opacity:0}8%,100%{opacity:1}}
+  .up{opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.06)}100%{opacity:1;transform:none}}
+  .logo{position:absolute;left:90px;top:120px;height:96px;mix-blend-mode:multiply}
+  .ct{counter-reset:n var(--n);font-style:normal}
+  .ct::before{content:counter(n)}
+  @keyframes c312{from{--n:0}to{--n:312}}
+
+  .s0 .c{position:absolute;left:90px;right:90px;top:480px}
+  .s0 .big{font-size:300px;font-weight:900;line-height:.9;color:#2563c9;letter-spacing:-10px}
+  .s0 .lab{font-size:60px;font-weight:900;color:#8a97b5;margin-top:6px}
+  .s0 h1{margin:70px 0 0;font-size:104px;font-weight:900;line-height:1.03;letter-spacing:-3px}
+
+  .s1 .c{position:absolute;left:90px;right:90px;top:300px}
+  .s1 h2{margin:0;font-size:100px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .s1 h2 span{color:#e0364a}
+  .sheet{position:absolute;left:70px;right:70px;top:980px;background:#fff;border-radius:36px;box-shadow:0 20px 50px rgba(15,27,51,.1);overflow:hidden}
+  .row{display:flex;border-bottom:3px solid #eef2f8;font-size:40px;font-weight:700;color:#5b6b85}
+  .row div{padding:28px 30px}
+  .row div:first-child{width:130px;color:#8a97b5}
+  .row.h{background:#0f1b33}.row.h div{color:#fff;font-weight:900}
+  .ph{color:#c3cbdb;font-style:italic}
+  .cur{display:inline-block;width:5px;height:44px;background:#2563c9;vertical-align:middle;margin-left:6px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .s2{background:#2563c9;color:#fff}
+  .s2 .c{position:absolute;left:90px;right:90px;top:660px}
+  .s2 h2{margin:0;font-size:128px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+
+  .s3 .k{position:absolute;left:90px;top:150px;font-size:40px;font-weight:900;letter-spacing:4px;color:#8a97b5}
+  .raw{position:absolute;left:70px;right:70px;top:230px;background:#fff;border:4px dashed #c3cbdb;border-radius:30px;padding:30px 36px;font-family:"DejaVu Sans Mono",monospace;font-size:38px;color:#5b6b85}
+  .raw small{display:block;font-family:"Inter",sans-serif;font-size:30px;font-weight:900;letter-spacing:3px;color:#8a97b5;margin-bottom:10px}
+  .mid{position:absolute;left:0;right:0;top:470px;text-align:center}
+  .mid span{display:inline-block;font-size:40px;font-weight:900;color:#fff;background:#2563c9;border-radius:999px;padding:16px 36px}
+  .mid i{display:block;font-style:normal;font-size:70px;color:#2563c9;line-height:1}
+  .card{position:absolute;left:70px;right:70px;top:680px;background:#fff;border-radius:40px;padding:44px 46px;box-shadow:0 24px 60px rgba(15,27,51,.12)}
+  .card .lbl{font-size:28px;font-weight:900;letter-spacing:3px;color:#2563c9;margin-bottom:8px}
+  .card h3{margin:0 0 30px;font-size:68px;font-weight:900;line-height:1.05}
+  .card p{margin:0 0 30px;font-size:40px;line-height:1.35;color:#3d4f78;font-weight:500}
+  .spec{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .spec div{background:#f3f6fb;border-radius:20px;padding:18px 24px;font-size:36px;font-weight:800}
+  .spec small{display:block;font-size:26px;color:#8a97b5;font-weight:800;letter-spacing:2px}
+  .ready{position:absolute;right:90px;top:640px;font-size:40px;font-weight:900;color:#fff;background:#2fbf71;border-radius:16px;padding:12px 26px;transform:rotate(3deg);opacity:0;animation:pop .45s both;box-shadow:0 12px 30px rgba(47,191,113,.4)}
+
+  .s4 .c{position:absolute;left:90px;right:90px;top:640px}
+  .s4 .tk{display:flex;align-items:center;gap:36px;font-size:96px;font-weight:900;letter-spacing:-2px;white-space:nowrap;margin-bottom:40px;opacity:0;animation:up .5s both}
+  .s4 .tk i{flex:none;width:150px;height:150px;border-radius:50%;background:#2fbf71;color:#fff;font-style:normal;font-size:90px;display:flex;align-items:center;justify-content:center}
+
+  .s5{background:#0f1b33;color:#fff}
+  .s5 .c{position:absolute;left:90px;right:90px;top:430px}
+  .s5 .lgw{height:80px;background:#fff;border-radius:18px;padding:14px 22px}
+  .s5 h2{margin:60px 0 0;font-size:112px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s5 h2 span{color:#5aa9ff}
+  .s5 p{font-size:46px;color:#c9d6f2;line-height:1.3;margin:36px 0 60px}
+  .btn{display:inline-block;font-size:56px;font-weight:800;background:#2563c9;border-radius:999px;padding:30px 60px}
+  .s5 small{display:block;margin-top:44px;font-size:38px;color:#9fb0d4}
+</style></head><body>
+
+<section class="sc s0" style="animation:show 3s 0s both">
+  <img class="logo up" src="assets/logo-transparent.png" alt="Byron AI" style="animation-delay:.1s">
+  <div class="c">
+    <div class="big"><i class="ct" style="animation:c312 1.6s .2s cubic-bezier(.2,.8,.2,1) both"></i></div>
+    <div class="lab up" style="animation-delay:.3s">products to add…</div>
+    <h1 class="up" style="animation-delay:.6s">Got hundreds to put on your website?</h1>
+  </div>
+</section>
+
+<section class="sc s1" style="animation:show 4.8s 2.9s both">
+  <div class="c"><h2 class="up" style="animation-delay:3.1s">Writing every title, description and spec by hand <span>takes ages.</span></h2></div>
+  <div class="sheet up" style="animation-delay:3.6s">
+    <div class="row h"><div>#</div><div>Product title</div></div>
+    <div class="row"><div>45</div><div>Done</div></div>
+    <div class="row"><div>46</div><div>Done</div></div>
+    <div class="row"><div>47</div><div class="ph">Typing<span class="cur"></span></div></div>
+    <div class="row"><div>48</div><div class="ph">…</div></div>
+    <div class="row"><div>49</div><div class="ph">…</div></div>
+  </div>
+</section>
+
+<section class="sc s2" style="animation:show 2.9s 7.6s both"><div class="c">
+  <h2 class="up" style="animation-delay:7.8s">So we built a system that does it for you.</h2>
+</div></section>
+
+<section class="sc s3" style="animation:show 14.1s 10.4s both">
+  <div class="k up" style="animation-delay:10.6s">EXAMPLE</div>
+  <div class="raw up" style="animation-delay:11.6s"><small>YOUR PRODUCT LIST</small>LMP-07 | desk lamp led 7w blk | 230V</div>
+  <div class="mid up" style="animation-delay:15s"><i>↓</i><span>Our system writes</span></div>
+  <div class="card up" style="animation-delay:15.6s">
+    <div class="lbl">PRODUCT LISTING</div>
+    <h3 class="up" style="animation-delay:18.3s">LED Desk Lamp, 7W, Black</h3>
+    <p class="up" style="animation-delay:19.5s">A slim LED desk lamp with a 7W light, finished in matt black. Great for home offices and workbenches.</p>
+    <div class="spec up" style="animation-delay:20.8s">
+      <div><small>POWER</small>7W LED</div><div><small>COLOUR</small>Black</div>
+      <div><small>VOLTAGE</small>230V</div><div><small>CODE</small>LMP-07</div>
+    </div>
+  </div>
+  <div class="ready" style="animation-delay:22.6s">✓ Ready to upload</div>
+</section>
+
+<section class="sc s4" style="animation:show 3.6s 24.4s both"><div class="c">
+  <div class="tk" style="animation-delay:24.7s"><i>✓</i>You check it.</div>
+  <div class="tk" style="animation-delay:25.9s"><i>✓</i>You upload it.</div>
+</div></section>
+
+<section class="sc s5" style="animation:last 3.7s 27.9s both"><div class="c">
+  <img class="lgw up" src="assets/logo-transparent.png" alt="Byron AI" style="animation-delay:28s">
+  <h2 class="up" style="animation-delay:28.2s">Want this for <span>your website?</span></h2>
+  <p class="up" style="animation-delay:28.6s">Product listings written for you, ready to upload.</p>
+  <span class="btn up" style="animation-delay:29.4s">DM us “AUTO”</span>
+  <small class="up" style="animation-delay:29.7s">@byronsystems</small>
+</div></section>
+</body></html>
