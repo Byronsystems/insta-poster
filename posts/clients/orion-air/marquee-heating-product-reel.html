@@ -1,0 +1,158 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#fff;color:#0f1b33;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sc{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}5%,95%{opacity:1}100%{opacity:0}}
+  @keyframes last{0%{opacity:0}10%,100%{opacity:1}}
+  .up{opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+  @keyframes slidein{from{opacity:0;transform:translateX(160px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+  .logo{position:absolute;left:90px;top:120px;height:64px}
+  .tag{display:inline-block;background:#e0262d;color:#fff;font-size:32px;font-weight:800;letter-spacing:3px;padding:10px 22px;border-radius:10px}
+  .tk{display:flex;align-items:center;gap:24px;font-size:50px;font-weight:800;margin-bottom:22px;opacity:0;animation:up .45s both}
+  .tk i{flex:none;width:72px;height:72px;border-radius:50%;background:#2fbf71;color:#fff;font-style:normal;font-size:44px;display:flex;align-items:center;justify-content:center}
+
+  /* 1 hook */
+  .s1{background:#0f1b33;color:#fff;animation:show 2.8s 0s both}
+  .s1 .c{position:absolute;left:90px;right:90px;top:560px}
+  .s1 b{display:block;font-size:130px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s1 b span{color:#ff9f1c}
+
+  /* 2 hero */
+  .s2{animation:show 2.6s 2.5s both;background:radial-gradient(circle at 50% 45%,#fff 0,#eef2f8 75%)}
+  .hero{position:absolute;left:40px;right:40px;top:380px;height:900px;display:flex;align-items:center;justify-content:center}
+  .hero img{width:960px;mix-blend-mode:multiply;animation:slidein .7s 2.6s cubic-bezier(.2,.9,.2,1) both,zoom 3s 2.6s ease-out both}
+  .s2 .tx{position:absolute;left:90px;right:90px;top:1270px}
+  .s2 h1{margin:22px 0 0;font-size:100px;font-weight:900;letter-spacing:-2px;line-height:1}
+  .s2 p{margin:16px 0 0;font-size:48px;color:#4a5a78;font-weight:600}
+
+  /* 3 how it works */
+  .s3{animation:show 6.9s 4.9s both;background:#f3f6fb}
+  .s3 h2{position:absolute;left:90px;right:90px;top:200px;margin:0;font-size:84px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .s3 h2 span{color:#e0262d}
+  svg.tent{position:absolute;left:30px;top:520px}svg.tent .bgf{fill:#fff}
+  svg.tent .d{fill:none;stroke:#0f1b33;stroke-width:8;stroke-linejoin:round;stroke-dasharray:2600;stroke-dashoffset:2600;animation:draw 1.4s 5s ease-out both}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  svg.tent .warm{fill:#ff9f1c;opacity:0;animation:warmup 1.6s 6.9s ease-out both}
+  @keyframes warmup{to{opacity:.28}}
+  svg.tent .duct{fill:none;stroke:#ff9f1c;stroke-width:26;stroke-linecap:round;stroke-dasharray:500;stroke-dashoffset:500;animation:draw .9s 6.4s ease-out both}
+  .heaterimg{position:absolute;left:700px;top:1000px;width:340px;height:260px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 14px 34px rgba(15,27,51,.12);opacity:0;animation:pop .5s 5.6s both}
+  .heaterimg img{width:100%;height:100%;object-fit:contain;padding:16px;box-sizing:border-box}
+  .lbl{position:absolute;font-size:36px;font-weight:800;padding:14px 26px;border-radius:999px;opacity:0;animation:pop .4s both;white-space:nowrap}
+  .in{left:190px;top:1080px;background:#ff9f1c;color:#fff;animation-delay:7s}
+  .out{left:730px;top:1290px;background:#0f1b33;color:#fff;animation-delay:5.9s}
+  .s3 .ticks{position:absolute;left:90px;right:90px;top:1450px}
+
+  /* 4 range */
+  .s4{animation:show 5.1s 11.6s both;background:#fff}
+  .s4 .c{position:absolute;left:80px;right:80px;top:330px}
+  .s4 h2{margin:0 0 70px;font-size:90px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .s4 h2 span{color:#e0262d}
+  .rg{display:flex;align-items:center;gap:30px;background:#f3f6fb;border-radius:30px;padding:44px 36px;margin-bottom:30px;opacity:0;animation:up .45s both}
+  .rg b{flex:none;width:330px;font-size:54px;font-weight:900}
+  .rg .bar{flex:1;height:34px;background:#e3e9f3;border-radius:17px;overflow:hidden}
+  .rg .bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f1c,#e0262d);border-radius:17px;transform-origin:left;animation:grow .7s both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .rg em{flex:none;width:170px;text-align:right;font-style:normal;font-size:50px;font-weight:900;color:#e0262d}
+
+  /* 5 phoen */
+  .s5{animation:show 5s 16.6s both;background:radial-gradient(circle at 50% 45%,#fff 0,#eef2f8 75%)}
+  .spot{position:absolute;left:90px;right:90px;top:240px}
+  .spot h2{margin:0;font-size:90px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .spot h2 span{color:#e0262d}
+  .spot img{display:block;width:900px;margin:60px auto 30px;mix-blend-mode:multiply}
+  .spot h3{margin:0;font-size:80px;font-weight:900;letter-spacing:-1px}
+  .big105{display:inline-block;margin-top:30px;background:#0f1b33;color:#fff;border-radius:34px;padding:24px 40px;opacity:0;animation:pop .5s both}
+  .big105 b{font-size:120px;font-weight:900;line-height:1;color:#ff9f1c}
+  .big105 small{display:block;font-size:34px;font-weight:800;letter-spacing:3px;color:#9fb0d4}
+
+  /* 6 kits */
+  .s6{animation:show 5.6s 21.5s both;background:#fff}
+  .s6 .c{position:absolute;left:90px;right:90px;top:420px}
+  .s6 h2{margin:0 0 60px;font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .s6 h2 span{color:#e0262d}
+  .kit{display:flex;align-items:center;gap:30px;border-radius:34px;padding:48px 44px;margin-bottom:30px;font-size:72px;font-weight:900;opacity:0;animation:up .45s both;background:#f3f6fb}
+  .kit i{flex:none;width:90px;height:90px;border-radius:50%}
+  .s6 .ticks{margin-top:50px}
+
+  /* 7 cta */
+  .s7{animation:last 4.6s 26.9s both;background:#0f1b33;color:#fff}
+  .s7 .c{position:absolute;left:90px;right:90px;top:430px}
+  .s7 .lg{height:80px;background:#fff;border-radius:18px;padding:16px 24px}
+  .s7 h2{margin:50px 0 0;font-size:96px;font-weight:900;line-height:1.02;letter-spacing:-2px}
+  .s7 h2 span{color:#ff9f1c}
+  .s7 p{font-size:44px;color:#c9d6f2;line-height:1.3;margin:30px 0 56px}
+  .btn{display:inline-block;font-size:52px;font-weight:800;background:#e0262d;border-radius:999px;padding:30px 58px}
+  .s7 small{display:block;margin-top:44px;font-size:36px;color:#9fb0d4}
+  .note{display:block;margin-top:30px!important;font-size:32px!important;color:#9fb0d4}
+</style></head><body>
+
+<section class="sc s1"><div class="c">
+  <b class="up" style="animation-delay:.25s">Heating a <span>marquee</span></b>
+  <b class="up" style="animation-delay:1s">this winter?</b>
+</div></section>
+
+<section class="sc s2">
+  <img class="logo" src="logo.png" alt="Orion Air">
+  <div class="hero"><img src="marquee/ec32std-crop.png" alt=""></div>
+  <div class="tx">
+    <span class="tag up" style="animation-delay:2.9s">MARQUEE HEATING</span>
+    <h1 class="up" style="animation-delay:3.1s">Arcotherm</h1>
+    <p class="up" style="animation-delay:3.4s">Heater packages for events</p>
+  </div>
+</section>
+
+<section class="sc s3">
+  <h2 class="up" style="animation-delay:5.1s">Heater <span>outside.</span><br>Warm air <span>inside.</span></h2>
+  <svg class="tent" width="1020" height="760" viewBox="0 0 1020 760">
+    <path class="bgf" d="M60 700 L60 330 L330 120 L600 330 L600 700 Z"/>
+        <path class="d" d="M60 700 L60 330 L330 120 L600 330 L600 700 Z M60 330 L600 330"/>
+    <path class="warm" d="M90 690 L90 330 L330 150 L570 330 L570 690 Z"/>
+    <path class="duct" d="M690 600 C640 600 620 560 580 560"/>
+  </svg>
+  <div class="heaterimg"><img src="marquee/ec32std-crop.png" alt=""></div>
+  <span class="lbl in">Warm air piped in</span>
+  <span class="lbl out">Heater outside</span>
+  <div class="ticks">
+    <div class="tk" style="animation-delay:9.2s"><i>✓</i>Clean, dry heat inside</div>
+  </div>
+</section>
+
+<section class="sc s4"><div class="c">
+  <h2 class="up" style="animation-delay:11.8s">Five sizes. <span>20 to 105kW.</span></h2>
+  <div class="rg" style="animation-delay:12.3s"><b>EC22</b><span class="bar"><i style="width:19%;animation-delay:12.5s"></i></span><em>20kW</em></div>
+  <div class="rg" style="animation-delay:12.8s"><b>EC32</b><span class="bar"><i style="width:27%;animation-delay:13s"></i></span><em>28kW</em></div>
+  <div class="rg" style="animation-delay:13.3s"><b>EC55</b><span class="bar"><i style="width:49%;animation-delay:13.5s"></i></span><em>51kW</em></div>
+  <div class="rg" style="animation-delay:13.8s"><b>EC85</b><span class="bar"><i style="width:81%;animation-delay:14s"></i></span><em>85kW</em></div>
+  <div class="rg" style="animation-delay:14.4s"><b>PHOEN 110</b><span class="bar"><i style="width:100%;animation-delay:14.6s"></i></span><em>105kW</em></div>
+</div></section>
+
+<section class="sc s5"><div class="spot">
+  <h2 class="up" style="animation-delay:16.8s">Top of <span>the range.</span></h2>
+  <img class="up" src="marquee/phoen-crop.png" alt="" style="animation-delay:17.3s">
+  <h3 class="up" style="animation-delay:17.9s">Arcotherm PHOEN 110</h3>
+  <div class="big105" style="animation-delay:19.6s"><b>105kW</b><small>HEAT OUTPUT</small></div>
+</div></section>
+
+<section class="sc s6"><div class="c">
+  <h2 class="up" style="animation-delay:21.7s">Pick your <span>kit.</span></h2>
+  <div class="kit" style="animation-delay:22.4s"><i style="background:#0f1b33"></i>Standard</div>
+  <div class="kit" style="animation-delay:23s"><i style="background:linear-gradient(135deg,#e0a46a,#9a5b2a)"></i>Bronze</div>
+  <div class="kit" style="animation-delay:23.6s"><i style="background:linear-gradient(135deg,#f2f4f7,#a9b0bb)"></i>Silver</div>
+  <div class="ticks">
+    <div class="tk" style="animation-delay:24.6s"><i>✓</i>Low-level diffuser options</div>
+  </div>
+</div></section>
+
+<section class="sc s7"><div class="c">
+  <img class="lg up" src="logo.png" alt="Orion Air" style="animation-delay:27s">
+  <h2 class="up" style="animation-delay:27.2s">Shop <span>marquee heating</span></h2>
+  <p class="up" style="animation-delay:27.5s">Arcotherm heater packages at Orion Air Sales.</p>
+  <span class="btn up" style="animation-delay:28.6s">01234 841221</span>
+  <small class="up" style="animation-delay:28.9s">orionairsales.co.uk</small>
+  <small class="up note" style="animation-delay:29.1s">Fuel-fired heater sits outside, in open air.</small>
+</div></section>
+</body></html>
