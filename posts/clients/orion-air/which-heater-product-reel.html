@@ -1,0 +1,92 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0f1b33;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  .sc{position:absolute;inset:0;opacity:0}
+  @keyframes show{0%{opacity:0}4%,96%{opacity:1}100%{opacity:0}}
+  @keyframes last{0%{opacity:0}8%,100%{opacity:1}}
+  .up{opacity:0;animation:up .5s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.05)}100%{opacity:1;transform:none}}
+  .logo{position:absolute;left:90px;top:120px;height:70px;background:#fff;border-radius:16px;padding:12px 20px}
+  .s0 .c{position:absolute;left:90px;right:90px;top:560px}
+  .s0 b{display:block;font-size:130px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s0 b span{color:#ff9f1c}
+  .s0 .dots{display:flex;gap:20px;margin-top:70px}
+  .s0 .dots i{width:110px;height:110px;border-radius:30px;background:#16264a;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:56px;font-weight:900;color:#ff9f1c;opacity:0;animation:pop .4s both}
+  .q .num{position:absolute;left:90px;top:150px;font-size:40px;font-weight:800;letter-spacing:4px;color:#ff9f1c}
+  .q h2{position:absolute;left:90px;right:90px;top:230px;margin:0;font-size:96px;font-weight:900;line-height:1.04;letter-spacing:-2px}
+  .card{position:absolute;left:70px;right:70px;top:700px;background:#fff;color:#0f1b33;border-radius:50px;padding:50px 50px 56px;text-align:center;opacity:0;animation:pop .55s both;box-shadow:0 30px 90px rgba(0,0,0,.4)}
+  .card img{display:block;height:520px;max-width:100%;object-fit:contain;margin:0 auto 30px;mix-blend-mode:multiply}
+  .card b{display:block;font-size:66px;font-weight:900;letter-spacing:-1px}
+  .chips{margin-top:30px}
+  .chip{display:inline-block;font-size:44px;font-weight:800;color:#fff;background:#e0262d;border-radius:999px;padding:16px 34px;margin:0 8px 12px;opacity:0;animation:pop .4s both}
+  .s9 .c{position:absolute;left:90px;right:90px;top:430px}
+  .s9 .lg{height:80px;background:#fff;border-radius:18px;padding:16px 24px}
+  .s9 h2{margin:50px 0 0;font-size:110px;font-weight:900;line-height:1.02;letter-spacing:-3px}
+  .s9 h2 span{color:#ff9f1c}
+  .s9 p{font-size:48px;color:#c9d6f2;line-height:1.3;margin:30px 0 56px}
+  .btn{display:inline-block;font-size:56px;font-weight:800;background:#e0262d;border-radius:999px;padding:30px 60px}
+  .s9 small{display:block;margin-top:44px;font-size:38px;color:#9fb0d4}
+</style></head><body>
+<section class="sc s0" style="animation:show 4s 0s both">
+  <img class="logo" src="logo.png" alt="Orion Air">
+  <div class="c">
+    <b class="up" style="animation-delay:.25s">Which heater do you <span>actually need?</span></b>
+    <div class="dots"><i style="animation-delay:2.3s">1</i><i style="animation-delay:2.45s">2</i><i style="animation-delay:2.6s">3</i><i style="animation-delay:2.75s">4</i><i style="animation-delay:2.9s">5</i></div>
+  </div>
+</section>
+<section class="sc q" style="animation:show 8.1s 3.9s both">
+  <div class="num up" style="animation-delay:4.0s">1 / 5</div>
+  <h2 class="up" style="animation-delay:4.05s">A workshop with a normal plug socket?</h2>
+  <div class="card" style="animation-delay:6.7s">
+    <img src="jetheat/j3-crop.png" alt="">
+    <b>Olympus JetHeat J3</b>
+    <div class="chips"><span class="chip" style="animation-delay:9.3s">3kW</span><span class="chip" style="animation-delay:10.2s">Standard plug</span></div>
+  </div>
+</section>
+<section class="sc q" style="animation:show 7.2s 12.0s both">
+  <div class="num up" style="animation-delay:12.1s">2 / 5</div>
+  <h2 class="up" style="animation-delay:12.15s">A building site on 110V?</h2>
+  <div class="card" style="animation-delay:15.7s">
+    <img src="infrared/devil-crop.png" alt="">
+    <b>Clarke Devil 371SP</b>
+    <div class="chips"><span class="chip" style="animation-delay:17.1s">3kW infrared</span><span class="chip" style="animation-delay:17.7s">110V</span></div>
+  </div>
+</section>
+<section class="sc q" style="animation:show 6.9s 19.2s both">
+  <div class="num up" style="animation-delay:19.3s">3 / 5</div>
+  <h2 class="up" style="animation-delay:19.35s">A patio or terrace?</h2>
+  <div class="card" style="animation-delay:21.1s">
+    <img src="infrared/consort-crop.png" alt="">
+    <b>Consort Claudgen QZWP15N</b>
+    <div class="chips"><span class="chip" style="animation-delay:22.9s">1.5kW</span><span class="chip" style="animation-delay:24.8s">Weatherproof</span></div>
+  </div>
+</section>
+<section class="sc q" style="animation:show 5.3s 26.1s both">
+  <div class="num up" style="animation-delay:26.2s">4 / 5</div>
+  <h2 class="up" style="animation-delay:26.25s">A marquee?</h2>
+  <div class="card" style="animation-delay:27.5s">
+    <img src="marquee/ec32std-crop.png" alt="">
+    <b>Arcotherm marquee heating</b>
+    <div class="chips"><span class="chip" style="animation-delay:29.4s">Heater stays outside</span></div>
+  </div>
+</section>
+<section class="sc q" style="animation:show 9.7s 31.4s both">
+  <div class="num up" style="animation-delay:31.5s">5 / 5</div>
+  <h2 class="up" style="animation-delay:31.55s">A big, well-ventilated space?</h2>
+  <div class="card" style="animation-delay:34.3s">
+    <img src="portable/xr110dv-crop.png" alt="">
+    <b>Clarke XR110DV diesel</b>
+    <div class="chips"><span class="chip" style="animation-delay:38.0s">29.3kW</span></div>
+  </div>
+</section>
+<section class="sc s9" style="animation:last 7s 41.1s both"><div class="c">
+  <img class="lg up" src="logo.png" alt="Orion Air" style="animation-delay:41.2s">
+  <h2 class="up" style="animation-delay:41.4s">Not <span>sure?</span></h2>
+  <p class="up" style="animation-delay:42.4s">Call Orion Air Sales and we'll help you choose.</p>
+  <span class="btn up" style="animation-delay:42.9s">01234 841221</span>
+  <small class="up" style="animation-delay:43.2s">orionairsales.co.uk</small>
+  <small class="up" style="animation-delay:43.4s;margin-top:24px;font-size:30px">Fuel-fired heaters are for well-ventilated spaces.</small>
+</div></section>
+</body></html>
