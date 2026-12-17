@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0f1b33;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-40px) scale(.95)}100%{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0}}
+  @keyframes in{to{opacity:1}}
+  .h{position:absolute;left:60px;right:60px;top:110px;text-align:center;font-size:84px;font-weight:900;line-height:1.06;letter-spacing:-2px;opacity:0}
+  .h1{animation:up .5s .1s both,out .3s 5.2s forwards}
+  .h2{animation:in .3s 5.4s forwards,out .3s 9.1s forwards}
+  .h3{animation:in .3s 9.3s forwards,out .3s 11.2s forwards;font-size:70px}
+  .h span{color:#ff5a5f} .h2 span,.h3 span{color:#2fbf71}
+  .phone{position:absolute;left:130px;width:820px;top:400px;height:1380px;background:#000;border-radius:96px;padding:22px;box-sizing:border-box;box-shadow:0 40px 120px rgba(0,0,0,.55);animation:out .4s 11.3s forwards}
+  .scr{width:100%;height:100%;border-radius:76px;overflow:hidden;position:relative;background:linear-gradient(160deg,#27324d,#0b1222 70%)}
+  .time{text-align:center;padding-top:90px;font-size:170px;font-weight:300;letter-spacing:-4px;line-height:1}
+  .date{text-align:center;font-size:36px;color:#c9d6f2;margin-top:10px}
+  .ex{position:absolute;right:46px;top:40px;font-size:22px;font-weight:800;letter-spacing:2px;color:#8a97b5;border:2px solid #4a5a78;border-radius:10px;padding:4px 10px}
+  .list{position:absolute;left:30px;right:30px;top:420px;display:flex;flex-direction:column;gap:18px}
+  .nt{position:relative;display:flex;align-items:center;gap:22px;background:rgba(255,255,255,.14);border-radius:36px;padding:24px 26px;opacity:0;animation:drop .4s cubic-bezier(.2,1.2,.4,1) both}
+  .nt .ic{flex:none;width:76px;height:76px;border-radius:20px;background:#2563c9;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900}
+  .nt .tx{flex:1;min-width:0}
+  .nt b{display:block;font-size:34px}
+  .nt span{display:block;font-size:34px;color:#dfe6f3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .nt em{position:absolute;right:28px;top:20px;font-style:normal;font-size:24px;color:#9fb0d4}
+  .rp{position:absolute;right:18px;top:14px;font-style:normal;font-size:28px;font-weight:800;background:#2fbf71;color:#fff;border-radius:999px;padding:6px 18px;opacity:0;animation:pop .35s both}
+  .count{position:absolute;left:0;right:0;bottom:60px;text-align:center;font-size:44px;font-weight:800}
+  .c1{color:#ff5a5f;opacity:0;animation:in .3s 4.4s forwards,out .2s 8.2s forwards}
+  .c2{color:#2fbf71;opacity:0;animation:pop .4s 8.3s both}
+  .end{position:absolute;left:90px;right:90px;top:560px;opacity:0;animation:in .5s 11.6s both}
+  .lgw{height:80px;background:#fff;border-radius:18px;padding:14px 22px}
+  .end h2{margin:60px 0 0;font-size:120px;font-weight:900;line-height:1;letter-spacing:-3px}
+  .end h2 span{display:inline-block;background:#2563c9;border-radius:24px;padding:0 24px}
+  .end p{font-size:52px;color:#c9d6f2;line-height:1.25;margin:40px 0 0}
+  .end small{display:block;margin-top:60px;font-size:38px;color:#9fb0d4}
+</style></head><body>
+<div class="h h1">Your business <span>at 9pm.</span></div>
+<div class="h h2">With AI on <span>your inbox.</span></div>
+<div class="h h3">Your prices. Your calendar.<br><span>Your tone.</span></div>
+<div class="phone"><div class="scr">
+  <span class="ex">EXAMPLE</span>
+  <div class="time">21:04</div><div class="date">Thursday</div>
+  <div class="list"><div class="nt" style="animation-delay:0.80s"><div class="ic">J</div><div class="tx"><b>Jade</b><span>How much for a full service?</span></div><em>now</em><i class="rp" style="animation-delay:5.9s">Replied ✓</i></div><div class="nt" style="animation-delay:1.55s"><div class="ic">T</div><div class="tx"><b>Tom</b><span>Are you open this Saturday?</span></div><em>now</em><i class="rp" style="animation-delay:6.4s">Replied ✓</i></div><div class="nt" style="animation-delay:2.30s"><div class="ic">P</div><div class="tx"><b>Priya</b><span>Can I book in for Tuesday?</span></div><em>now</em><i class="rp" style="animation-delay:6.9s">Replied ✓</i></div><div class="nt" style="animation-delay:3.05s"><div class="ic">M</div><div class="tx"><b>Mark</b><span>Do you do gift vouchers?</span></div><em>now</em><i class="rp" style="animation-delay:7.4s">Replied ✓</i></div><div class="nt" style="animation-delay:3.80s"><div class="ic">E</div><div class="tx"><b>Ellie</b><span>What's the price for 2 people?</span></div><em>now</em><i class="rp" style="animation-delay:7.9s">Replied ✓</i></div></div>
+  <div class="count c1">5 unanswered</div>
+  <div class="count c2">0 unanswered</div>
+</div></div>
+<div class="end">
+  <img class="lgw" src="assets/logo-transparent.png" alt="Byron AI">
+  <h2>Comment <span>AUTO</span></h2>
+  <p>and we'll show you what this looks like for your business.</p>
+  <small>@byronsystems</small>
+</div>
+</body></html>
