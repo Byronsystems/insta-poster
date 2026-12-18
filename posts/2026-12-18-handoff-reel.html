@@ -1,0 +1,67 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0f1b33;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes msg{0%{opacity:0;transform:translateY(30px) scale(.9)}100%{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0}}
+  @keyframes in{to{opacity:1}}
+  @keyframes blink{0%,100%{opacity:.3}50%{opacity:1}}
+  .hook{position:absolute;left:70px;right:70px;top:120px;text-align:center;font-size:76px;font-weight:900;line-height:1.08;letter-spacing:-2px;opacity:0;animation:up .5s .1s both,out .3s 2.6s both}
+  .hook span{color:#5aa9ff}
+  .hook2,.hook3{position:absolute;left:70px;right:70px;top:120px;text-align:center;font-size:76px;font-weight:900;line-height:1.08;letter-spacing:-2px;opacity:0}.hook2{animation:in .3s 2.8s forwards,out .3s 6.6s forwards}.hook3{animation:in .3s 6.8s forwards}.hook3 span{color:#2fbf71}
+  .hook2 span{color:#5aa9ff}
+  .phone{position:absolute;left:150px;width:780px;top:430px;height:1300px;background:#000;border-radius:90px;padding:22px;box-sizing:border-box;box-shadow:0 40px 120px rgba(0,0,0,.5);animation:pout .4s 10.6s both}
+  @keyframes pout{to{opacity:0;transform:scale(.92)}}
+  .scr{width:100%;height:100%;border-radius:70px;background:#fff;overflow:hidden;position:relative;color:#0f1b33}
+  .bar{height:170px;background:#f4f6fa;border-bottom:2px solid #e3e8f0;display:flex;align-items:center;gap:22px;padding:50px 40px 0;box-sizing:border-box}
+  .av{width:84px;height:84px;border-radius:50%;background:#2563c9;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:900;color:#fff}
+  .bar b{display:block;font-size:38px}
+  .bar small{display:block;font-size:26px;color:#2fbf71;font-weight:700}
+  .ex{position:absolute;right:30px;top:72px;font-size:22px;font-weight:800;letter-spacing:2px;color:#8a97b5;border:2px solid #c9d6f2;border-radius:10px;padding:4px 10px}
+  .chat{padding:44px 30px;display:flex;flex-direction:column;gap:30px}
+  .m{max-width:84%;font-size:43px;line-height:1.26;padding:24px 32px;border-radius:34px;opacity:0;animation:msg .35s cubic-bezier(.2,1.2,.4,1) both}
+  .c{align-self:flex-start;background:#eef1f6;border-bottom-left-radius:10px}
+  .a{align-self:flex-end;background:#2563c9;color:#fff;border-bottom-right-radius:10px}
+  .a b{color:#9fe8c0}
+  .typing{align-self:flex-end;background:#e6eefc;border-radius:34px;padding:24px 32px;display:flex;gap:10px;opacity:0;height:20px;margin:-60px 0 -50px}
+  .typing i{width:16px;height:16px;border-radius:50%;background:#2563c9;animation:blink .9s infinite}
+  .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+  .t1{animation:in .1s 1.3s both,out .1s 2.1s forwards}
+  .t2{animation:in .1s 4.3s both,out .1s 5.2s forwards}
+  .gone{display:none}
+  .end{position:absolute;left:90px;right:90px;top:560px;opacity:0;animation:in .5s 10.9s both}
+  .lgw{height:80px;background:#fff;border-radius:18px;padding:14px 22px}
+  .end h2{margin:60px 0 0;font-size:120px;font-weight:900;line-height:1;letter-spacing:-3px}
+  .end h2 span{display:inline-block;background:#2563c9;border-radius:24px;padding:0 24px}
+  .end p{font-size:52px;color:#c9d6f2;line-height:1.25;margin:40px 0 0}
+  .end small{display:block;margin-top:60px;font-size:38px;color:#9fb0d4}
+.hook3{animation:in .3s 6.8s forwards,out .3s 10.5s forwards !important}
+  .ban{position:absolute;left:24px;right:24px;top:24px;background:#0f1b33;color:#fff;border-radius:36px;padding:28px 32px;box-shadow:0 20px 50px rgba(0,0,0,.35);display:flex;gap:24px;align-items:center;opacity:0;animation:drop .45s cubic-bezier(.2,1.2,.4,1) 7.4s both;z-index:5}
+  @keyframes drop{from{opacity:0;transform:translateY(-140px)}to{opacity:1;transform:none}}
+  .ban .ic{width:80px;height:80px;flex:none;border-radius:22px;background:#ff9f1c;display:flex;align-items:center;justify-content:center;font-size:48px;font-weight:900;color:#0f1b33}
+  .ban b{display:block;font-size:26px;letter-spacing:3px;color:#ff9f1c}
+  .ban span{display:block;font-size:38px;font-weight:700;line-height:1.2;margin-top:6px}
+</style></head><body>
+<div class="hook">Worried AI will say <span>the wrong thing?</span></div>
+<div class="hook2">It answers the <span>everyday questions.</span></div>
+<div class="hook3">And passes the big ones <span>to you.</span></div>
+<div class="phone"><div class="scr">
+  <div class="ban"><div class="ic">!</div><div><b>NEEDS YOU</b><span>Lucy: wedding flowers, about 120 guests</span></div></div>
+  <div class="bar"><div class="av">B</div><div><b>Bloom Florist</b><small>● Online</small></div><span class="ex">EXAMPLE</span></div>
+  <div class="chat">
+    <div class="m c" style="animation-delay:.7s">Do you deliver on Sundays?</div>
+    <div class="typing t1"><i></i><i></i><i></i></div>
+    <div class="m a" style="animation-delay:2.15s">Hi Lucy! Yes, we deliver on <b>Sundays, 10am to 2pm</b>.</div>
+    <div class="m c" style="animation-delay:3.6s">Could you do flowers for a wedding? About 120 guests.</div>
+    <div class="typing t2"><i></i><i></i><i></i></div>
+    <div class="m a" style="animation-delay:5.25s">Congratulations! Hannah plans our weddings, so I've <b>passed this to her</b>. She'll be in touch.</div>
+  </div>
+</div></div>
+<div class="end">
+  <img class="lgw" src="assets/logo-transparent.png" alt="Byron AI">
+  <h2>Comment <span>AUTO</span></h2>
+  <p>and we'll show you what this looks like for your business.</p>
+  <small>@byronsystems</small>
+</div>
+</body></html>
