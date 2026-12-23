@@ -1,0 +1,52 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0f1b33;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes l{from{opacity:0;transform:translateX(-80px)}to{opacity:1;transform:none}}
+  @keyframes r{from{opacity:0;transform:translateX(80px)}to{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0}}
+  @keyframes in{to{opacity:1}}
+  .main{position:absolute;inset:0;animation:out .4s 11.0s forwards}
+  .t{position:absolute;left:70px;right:70px;top:150px;text-align:center;opacity:0;animation:up .5s .15s both}
+  .t small{display:block;font-size:40px;font-weight:800;letter-spacing:5px;color:#5aa9ff}
+  .t b{display:block;margin-top:14px;font-size:96px;font-weight:900;letter-spacing:-3px;line-height:1.02}
+  .heads{position:absolute;left:60px;right:60px;top:470px;display:flex;gap:30px}
+  .heads div{flex:1;text-align:center;font-size:46px;font-weight:900;border-radius:24px;padding:22px 0;opacity:0;animation:up .4s .9s both}
+  .heads .w{background:#3a1d2a;color:#ff7a7f}.heads .a{background:#163a2c;color:#5fe0a0}
+  .row{position:absolute;left:60px;right:60px;display:flex;gap:30px}
+  .row .k{position:absolute;left:0;right:0;top:-62px;text-align:center;font-size:34px;font-weight:800;letter-spacing:3px;color:#9fb0d4;opacity:0;animation:in .3s both}
+  .c{flex:1;border-radius:34px;padding:34px 30px;font-size:46px;font-weight:800;line-height:1.18;opacity:0;min-height:170px;box-sizing:border-box}
+  .c i{display:block;font-style:normal;font-size:60px;margin-bottom:10px}
+  .cw{background:#1d2440;color:#ffb3b6;border:3px solid #5a2a3a;animation:l .45s cubic-bezier(.2,1.2,.4,1) both}
+  .ca{background:#13342a;color:#c9ffe3;border:3px solid #2fbf71;animation:r .45s cubic-bezier(.2,1.2,.4,1) both}
+  .q{position:absolute;left:60px;right:60px;top:1690px;text-align:center;font-size:66px;font-weight:900;opacity:0;animation:up .45s 9.6s both}
+  .q span{color:#5fe0a0}
+  .end{position:absolute;left:90px;right:90px;top:560px;opacity:0;animation:in .5s 11.3s both}
+  .lgw{height:80px;background:#fff;border-radius:18px;padding:14px 22px}
+  .end h2{margin:60px 0 0;font-size:120px;font-weight:900;line-height:1;letter-spacing:-3px}
+  .end h2 span{display:inline-block;background:#2563c9;border-radius:24px;padding:0 24px}
+  .end p{font-size:52px;color:#c9d6f2;line-height:1.25;margin:40px 0 0}
+  .end small{display:block;margin-top:60px;font-size:38px;color:#9fb0d4}
+</style></head><body>
+<div class="main">
+  <div class="t"><small>YOUR INBOX</small><b>Without AI<br>vs <span style="color:#5fe0a0">with AI</span></b></div>
+  <div class="heads"><div class="w">Without</div><div class="a">With AI</div></div>
+  <div class="row" style="top:720px"><span class="k" style="animation-delay:1.9s">A MESSAGE WHILE YOU'RE ON A JOB</span>
+    <div class="c cw" style="animation-delay:2.1s">Waits until you're free</div>
+    <div class="c ca" style="animation-delay:3.0s">Gets a reply</div></div>
+  <div class="row" style="top:1060px"><span class="k" style="animation-delay:4.1s">THE SAME QUESTION, AGAIN</span>
+    <div class="c cw" style="animation-delay:4.3s">You type it out again</div>
+    <div class="c ca" style="animation-delay:5.2s">Answered from your info</div></div>
+  <div class="row" style="top:1400px"><span class="k" style="animation-delay:6.3s">"CAN I BOOK IN?"</span>
+    <div class="c cw" style="animation-delay:6.5s">Back and forth to find a time</div>
+    <div class="c ca" style="animation-delay:7.4s">Offered your free slots</div></div>
+  <div class="q">Which side <span>is your inbox?</span></div>
+</div>
+<div class="end">
+  <img class="lgw" src="assets/logo-transparent.png" alt="Byron AI">
+  <h2>Comment <span>AUTO</span></h2>
+  <p>and we'll show you what this looks like for your business.</p>
+  <small>@byronsystems</small>
+</div>
+</body></html>
