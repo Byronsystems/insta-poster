@@ -1,0 +1,48 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
+  body{position:relative;background:#0f1b33;color:#fff;font-family:"Inter","DejaVu Sans",sans-serif}
+  @keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @keyframes out{to{opacity:0}}
+  @keyframes in{to{opacity:1}}
+  @keyframes flipout{to{opacity:0;transform:translateY(-120px)}}
+  @keyframes flipin{from{opacity:0;transform:translateY(120px)}to{opacity:1;transform:none}}
+  @keyframes rise{to{top:150px;transform:scale(.42)}}
+  .yr{position:absolute;left:0;right:0;top:620px;height:340px;text-align:center;transform-origin:50% 0;animation:rise .6s cubic-bezier(.2,.9,.2,1) 2.0s forwards}
+  .yr span{position:absolute;left:0;right:0;font-size:330px;font-weight:900;letter-spacing:-12px;line-height:1}
+  .y1{animation:flipout .45s .9s forwards}
+  .y2{color:#5aa9ff;opacity:0;animation:flipin .45s .9s forwards}
+  .main{position:absolute;inset:0;animation:out .4s 11.0s forwards}
+  .t{position:absolute;left:80px;right:80px;top:330px;text-align:center;font-size:92px;font-weight:900;line-height:1.04;letter-spacing:-3px;opacity:0;animation:up .5s 2.4s both}
+  .t span{color:#5aa9ff}
+  .list{position:absolute;left:70px;right:70px;top:640px;display:flex;flex-direction:column;gap:34px}
+  .it{display:flex;align-items:center;gap:36px;background:#16264a;border-radius:40px;padding:44px 44px;opacity:0;animation:up .45s cubic-bezier(.2,1.2,.4,1) both}
+  .n{flex:none;width:110px;height:110px;border-radius:30px;background:#2563c9;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900}
+  .it p{margin:0;font-size:60px;font-weight:800;line-height:1.12}
+  .it p small{display:block;font-size:40px;font-weight:500;color:#c9d6f2;margin-top:10px}
+  .q{position:absolute;left:70px;right:70px;top:1560px;text-align:center;font-size:62px;font-weight:900;line-height:1.15;opacity:0;animation:up .45s 9.2s both}
+  .q span{color:#2fbf71}
+  .end{position:absolute;left:90px;right:90px;top:560px;opacity:0;animation:in .5s 11.3s both}
+  .lgw{height:80px;background:#fff;border-radius:18px;padding:14px 22px}
+  .end h2{margin:60px 0 0;font-size:120px;font-weight:900;line-height:1;letter-spacing:-3px}
+  .end h2 span{display:inline-block;background:#2563c9;border-radius:24px;padding:0 24px}
+  .end p{font-size:52px;color:#c9d6f2;line-height:1.25;margin:40px 0 0}
+  .end small{display:block;margin-top:60px;font-size:38px;color:#9fb0d4}
+</style></head><body>
+<div class="main">
+  <div class="yr"><span class="y1">2026</span><span class="y2">2027</span></div>
+  <div class="t">3 jobs to hand <span>to AI</span></div>
+  <div class="list">
+    <div class="it" style="animation-delay:3.4s"><div class="n">1</div><p>Answering the same questions<small>Prices, hours, what you offer</small></p></div>
+    <div class="it" style="animation-delay:5.3s"><div class="n">2</div><p>Booking people in<small>From your calendar's free slots</small></p></div>
+    <div class="it" style="animation-delay:7.2s"><div class="n">3</div><p>Sending reminders<small>So customers remember to turn up</small></p></div>
+  </div>
+  <div class="q">You keep <span>the work you love.</span></div>
+</div>
+<div class="end">
+  <img class="lgw" src="assets/logo-transparent.png" alt="Byron AI">
+  <h2>Comment <span>AUTO</span></h2>
+  <p>and we'll show you what this looks like for your business.</p>
+  <small>@byronsystems</small>
+</div>
+</body></html>
